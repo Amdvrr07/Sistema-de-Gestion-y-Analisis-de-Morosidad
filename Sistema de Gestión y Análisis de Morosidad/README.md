@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- |
 | **1** | **Configuración y Parámetros Globales** (`ConfiguracionGlobal`) | Rol 1 | Implementado y probado |
 | **2** | **Modelo de Entidades y Validación** (`Movimiento`, `Cliente`, `Cartera`, validadores y excepciones) | Rol 1 | Implementado y probado |
-| **3** | Persistencia de Datos y Tasa BCV (JSON/CSV + consulta BCV) | Rol 2 | Por integrar |
+| **3** | Persistencia de Datos y Tasa BCV (JSON/CSV + consulta BCV) | Rol 2 | Implementado y probado |
 | **4** | Operaciones de Cartera (flujos de negocio y casos de uso) | Rol 3 | Por integrar |
 | **5** | Motor de Riesgo y Alertas (scoring y detección de mora) | Rol 3 | Por integrar |
 | **6** | Analítica, Gráficos (Pandas/NumPy/Matplotlib/Seaborn) e Interfaz | Roles 4 y 5 | Por integrar |
@@ -21,7 +21,7 @@
 ## Estructura del Repositorio
 
 ```text
-Sistema de Gestión y Análisis de Morosidad/
+FiaoSmart/
 ├── data/                         # Datasets sintéticos y archivos JSON/CSV (Rol 2)
 │   └── .gitkeep
 ├── src/
@@ -63,22 +63,20 @@ Sistema de Gestión y Análisis de Morosidad/
 
 ## Contrato de Integración para los Roles 2, 3, 4 y 5
 
-### Para el Rol 2 (Bloque 3 · Persistencia JSON/CSV y Tasa BCV)
-- **Guardar todo el sistema en JSON:**
-  ```python
-  datos: dict = cartera.to_dict()  # Incluye "configuracion" y "clientes" con sus "movimientos"
-  ```
-- **Cargar el sistema desde JSON:**
-  ```python
-  cartera = Cartera.from_dict(datos)
-  # O pasando una ConfiguracionGlobal ya cargada:
-  cartera = Cartera.from_dict(datos, configuracion=config)
-  ```
-- **Exportación tabular (CSV / DataFrames):**
-  - `Movimiento.to_dict()` devuelve claves planas: `id_movimiento`, `fecha` (ISO-8601), `tipo`, `monto_bs`, `tasa_bcv`, `monto_usd`, `descripcion`.
-  - `Cliente.to_dict()` devuelve: `cedula`, `nombre`, `telefono`, `estado`, `fecha_registro`, `fecha_inicio_deuda`, `movimientos`.
-- **Actualización de tasa BCV:**
-  - Usar `config.actualizar_tasa_bcv(nueva_tasa, fecha=...)` (lanza `TasaBCVInvalidaError` si es inválida).
+- ## Reglas y Garantías de Persistencia, Tasa BCV y Exportación (Bloque 3)
+
+1. **Integridad de persistencia JSON (`src/write_load.py`):**
+  - Resuelve la ruta del archivo en `data/base_dato.json` de forma independiente al directorio de trabajo y asegura que la carpeta destino exista antes de operar.
+  - Reconstruye el estado completo mediante `Cartera.from_dict(datos, configuracion=config)` tras inicializar `ConfiguracionGlobal`, lanzando `ErrorEnLeerJSON` si no es posible obtener una configuración válida.
+  - Guarda la información serializando con `cartera.to_dict()`, validando que el diccionario resultante no esté vacío y capturando errores de E/S, tipo o atributos sin corromper el flujo.
+
+2. **Resiliencia y sincronización de tasa BCV (`src/bcv.py`):**
+  - Consulta la tasa oficial en cascada (`DolarApi` con `timeout=5` -> `pyBCV` -> caché local en `data/tasa_bcv.json`), exigiendo valores numéricos estrictamente positivos y retornando `(tasa, fecha, origen)`.
+  - Persiste la última tasa y fecha válidas en `data/tasa_bcv.json` para operación sin conexión y calcula conversiones de USD a Bs mediante `calcular_usd_a_bcv()`.
+  - Sincroniza `ConfiguracionGlobal` invocando `config.actualizar_tasa_bcv(tasa, fecha=fecha)` y controlando `TasaBCVInvalidaError` cuando la tasa no cumple las reglas.
+
+3. **Vistas tabulares, exportación CSV y pruebas unitarias:**
+  - Construye `pandas.DataFrame` a partir de `Cartera`, `Cliente.to_dict()` y `Movimiento.to_dict()`, preservando listas de movimientos vacías y valores nulos esperados del dominio (como `fecha_inicio_deuda` vacía/nula en clientes `Solvente`), con soporte para exportación a CSV.
 
 ### Para el Rol 3 (Bloques 4 y 5 · Operaciones de Cartera y Motor de Riesgo)
 - **Acceso $O(1)$ y operaciones básicas en `Cartera`:**
@@ -104,7 +102,7 @@ Sistema de Gestión y Análisis de Morosidad/
 
 ## Ejecución de Pruebas Unitarias
 
-Desde la raíz del proyecto (`Sistema de Gestión y Análisis de Morosidad/`):
+Desde la raíz del proyecto (`FiaoSmart/`):
 
 ```bash
 python -m unittest discover -s tests -v

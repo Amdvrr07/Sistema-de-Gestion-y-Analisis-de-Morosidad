@@ -40,3 +40,6 @@ class LimiteCreditoExcedidoError(FiaoSmartError):
 
 class OperacionNoPermitidaError(FiaoSmartError):
     """Se lanza ante operaciones inválidas según el estado o saldo del cliente."""
+
+class ErrorEnLeerJSON(FiaoSmartError):
+    """Se lanza ante un error en la lectura del archivo JSON."""

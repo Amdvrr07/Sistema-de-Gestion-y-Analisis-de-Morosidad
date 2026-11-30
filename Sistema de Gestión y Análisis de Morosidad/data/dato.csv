@@ -1,0 +1,69 @@
+id_movimiento,fecha,tipo,monto_bs,tasa_bcv,monto_usd,descripcion,cedula,nombre,estado
+MOV-001,2026-09-10T09:30:00,cargo,11375.0,45.5,250.0,Consumo inicial a crédito,V-18452310,Carlos Mendoza,Activo
+MOV-002,2026-09-25T14:15:00,abono,4550.0,45.5,100.0,Abono parcial vía Pago Móvil,V-18452310,Carlos Mendoza,Activo
+MOV-003,2026-10-15T11:00:00,abono,2275.0,45.5,50.0,Segundo abono parcial,V-18452310,Carlos Mendoza,Activo
+MOV-004,2026-09-12T10:00:00,cargo,5482.75,45.5,120.5,Compra de mercancía,V-22671890,María Fernanda Gómez,Solvente
+MOV-005,2026-09-30T16:20:00,abono,5482.75,45.5,120.5,Cancelación total de deuda,V-22671890,María Fernanda Gómez,Solvente
+MOV-006,2026-08-18T08:45:00,cargo,21840.0,45.5,480.0,Pedido mayorista,V-14902114,José Gregorio Rojas,Activo
+MOV-007,2026-09-02T12:10:00,abono,6825.0,45.5,150.0,Primer abono,V-14902114,José Gregorio Rojas,Activo
+MOV-008,2026-09-20T15:30:00,abono,6825.0,45.5,150.0,Segundo abono,V-14902114,José Gregorio Rojas,Activo
+MOV-009,2026-10-10T10:05:00,abono,3640.0,45.5,80.0,Tercer abono,V-14902114,José Gregorio Rojas,Activo
+MOV-010,2026-11-05T17:00:00,cargo,3412.5,45.5,75.0,Consumo a crédito,V-26783412,Ana Valentina Pérez,Activo
+MOV-011,2026-09-22T11:20:00,cargo,14116.38,45.5,310.25,Factura pendiente,V-16234876,Luis Alberto Salazar,Activo
+MOV-012,2026-10-05T09:40:00,abono,4550.0,45.5,100.0,Abono transferencia,V-16234876,Luis Alberto Salazar,Activo
+MOV-013,2026-11-01T14:50:00,abono,5016.38,45.5,110.25,Abono efectivo,V-16234876,Luis Alberto Salazar,Activo
+MOV-014,2026-10-14T13:15:00,cargo,4322.5,45.5,95.0,Compra a crédito,V-24890123,Gabriela Alejandra Torres,Activo
+MOV-015,2026-10-28T16:00:00,abono,2047.5,45.5,45.0,Abono Pago Móvil,V-24890123,Gabriela Alejandra Torres,Activo
+MOV-016,2026-08-05T10:30:00,cargo,27300.0,45.5,600.0,Equipos varios,V-12876543,Ricardo Antonio Vargas,Solvente
+MOV-017,2026-08-20T11:00:00,abono,9100.0,45.5,200.0,Cuota 1,V-12876543,Ricardo Antonio Vargas,Solvente
+MOV-018,2026-09-15T11:30:00,abono,9100.0,45.5,200.0,Cuota 2,V-12876543,Ricardo Antonio Vargas,Solvente
+MOV-019,2026-10-15T12:00:00,abono,9100.0,45.5,200.0,Cuota 3 - Saldo cancelado,V-12876543,Ricardo Antonio Vargas,Solvente
+MOV-020,2026-10-01T09:00:00,cargo,6633.9,45.5,145.8,Nota de entrega 104,V-20543219,Yulimar Del Valle Castro,Activo
+MOV-021,2026-10-16T15:10:00,abono,2275.0,45.5,50.0,Abono 1,V-20543219,Yulimar Del Valle Castro,Activo
+MOV-022,2026-11-02T16:40:00,abono,2083.9,45.5,45.8,Abono 2,V-20543219,Yulimar Del Valle Castro,Activo
+MOV-023,2026-11-12T10:15:00,cargo,9555.0,45.5,210.0,Compra a crédito,V-15678902,Pedro Pablo Morales,Activo
+MOV-024,2026-10-20T14:25:00,cargo,4022.2,45.5,88.4,Consumo a crédito,V-27345618,Daniela Sofía Marcano,Activo
+MOV-025,2026-11-04T11:50:00,abono,1820.0,45.5,40.0,Abono parcial,V-27345618,Daniela Sofía Marcano,Activo
+MOV-026,2026-09-03T08:30:00,cargo,23660.0,45.5,520.0,Suministros,V-11432987,Héctor Manuel Subero,Activo
+MOV-027,2026-09-18T13:00:00,abono,11375.0,45.5,250.0,Abono inicial,V-11432987,Héctor Manuel Subero,Activo
+MOV-028,2026-10-19T17:15:00,abono,5460.0,45.5,120.0,Segundo abono,V-11432987,Héctor Manuel Subero,Activo
+MOV-029,2026-10-08T12:40:00,cargo,7507.5,45.5,165.0,Pedido especial,V-23987654,Mariana Carolina Brito,Solvente
+MOV-030,2026-10-25T10:10:00,abono,7507.5,45.5,165.0,Pago total,V-23987654,Mariana Carolina Brito,Solvente
+MOV-031,2026-10-25T15:50:00,cargo,15504.13,45.5,340.75,Factura 209,V-19123456,Jesús Enrique Velásquez,Activo
+MOV-032,2026-11-10T09:20:00,abono,4550.0,45.5,100.0,Abono Pago Móvil,V-19123456,Jesús Enrique Velásquez,Activo
+MOV-033,2026-09-15T11:10:00,cargo,2730.0,45.5,60.0,Compra menor,V-10876123,Carmen Elena Rodríguez,Solvente
+MOV-034,2026-09-29T14:00:00,abono,1365.0,45.5,30.0,Primera mitad,V-10876123,Carmen Elena Rodríguez,Solvente
+MOV-035,2026-10-14T16:30:00,abono,1365.0,45.5,30.0,Segunda mitad - Solvente,V-10876123,Carmen Elena Rodríguez,Solvente
+MOV-036,2026-09-28T10:45:00,cargo,18882.5,45.5,415.0,Mercancía variada,V-25432187,Alejandro José Figueroa,Activo
+MOV-037,2026-10-12T12:20:00,abono,6825.0,45.5,150.0,Abono 1,V-25432187,Alejandro José Figueroa,Activo
+MOV-038,2026-11-05T15:05:00,abono,4550.0,45.5,100.0,Abono 2,V-25432187,Alejandro José Figueroa,Activo
+MOV-039,2026-11-18T17:30:00,cargo,5005.0,45.5,110.0,Crédito reciente,V-28123987,Paola Andreína Guzmán,Activo
+MOV-040,2026-10-02T09:15:00,cargo,13217.75,45.5,290.5,Compra a crédito,V-13765432,Rafael Ángel Quintero,Activo
+MOV-041,2026-10-17T14:40:00,abono,4117.75,45.5,90.5,Abono transferencia,V-13765432,Rafael Ángel Quintero,Activo
+MOV-042,2026-11-08T11:25:00,abono,4550.0,45.5,100.0,Segundo abono,V-13765432,Rafael Ángel Quintero,Activo
+MOV-043,2026-10-19T13:50:00,cargo,8417.5,45.5,185.0,Factura pendiente,V-17654321,Norelys Coromoto Díaz,Activo
+MOV-044,2026-11-03T16:10:00,abono,3867.5,45.5,85.0,Abono parcial,V-17654321,Norelys Coromoto Díaz,Activo
+MOV-045,2026-08-25T10:00:00,cargo,34125.0,45.5,750.0,Crédito corporativo,V-21345678,Francisco Javier Mata,Activo
+MOV-046,2026-09-10T11:30:00,abono,11375.0,45.5,250.0,Cuota 1,V-21345678,Francisco Javier Mata,Activo
+MOV-047,2026-10-01T11:30:00,abono,11375.0,45.5,250.0,Cuota 2,V-21345678,Francisco Javier Mata,Activo
+MOV-048,2026-11-01T12:00:00,abono,4550.0,45.5,100.0,Abono parcial cuota 3,V-21345678,Francisco Javier Mata,Activo
+MOV-049,2026-10-11T15:20:00,cargo,4186.0,45.5,92.0,Consumo a crédito,V-26112233,Verónica Isabel León,Solvente
+MOV-050,2026-10-22T17:45:00,abono,4186.0,45.5,92.0,Cancelación total,V-26112233,Verónica Isabel León,Solvente
+MOV-051,2026-10-05T09:45:00,cargo,13650.0,45.5,300.0,Compra comercial,E-82456789,Antonio José Da Silva,Activo
+MOV-052,2026-10-20T14:15:00,abono,6825.0,45.5,150.0,Abono 50%,E-82456789,Antonio José Da Silva,Activo
+MOV-053,2026-09-14T11:15:00,cargo,20475.0,45.5,450.0,Pedido al mayor,V-14567890,Miguel Ángel Zambrano,Activo
+MOV-054,2026-10-04T16:00:00,abono,9100.0,45.5,200.0,Primer abono,V-14567890,Miguel Ángel Zambrano,Activo
+MOV-055,2026-10-12T10:30:00,cargo,3640.0,45.5,80.0,Consumo a crédito,V-25987123,Valeria Cristina Briceño,Solvente
+MOV-056,2026-10-29T13:45:00,abono,3640.0,45.5,80.0,Pago completo,V-25987123,Valeria Cristina Briceño,Solvente
+MOV-057,2026-08-10T08:50:00,cargo,45500.0,45.5,1000.0,Línea de crédito especial,V-11223344,Roberto Carlos Alvarado,Activo
+MOV-058,2026-09-10T10:00:00,abono,13650.0,45.5,300.0,Abono 1,V-11223344,Roberto Carlos Alvarado,Activo
+MOV-059,2026-10-10T10:00:00,abono,13650.0,45.5,300.0,Abono 2,V-11223344,Roberto Carlos Alvarado,Activo
+MOV-060,2026-11-15T16:20:00,cargo,6142.5,45.5,135.0,Compra reciente,V-23456789,Stephany Carolina Pineda,Activo
+MOV-061,2026-09-05T12:10:00,cargo,9100.0,45.5,200.0,Factura inicial,E-81902345,Jean Pierre Dubois,Solvente
+MOV-062,2026-09-20T15:30:00,abono,9100.0,45.5,200.0,Pago total,E-81902345,Jean Pierre Dubois,Solvente
+MOV-063,2026-10-07T09:35:00,cargo,11830.0,45.5,260.0,Nota de entrega 118,V-16789012,Oswaldo Enrique Rivas,Activo
+MOV-064,2026-10-24T11:40:00,abono,5005.0,45.5,110.0,Abono parcial,V-16789012,Oswaldo Enrique Rivas,Activo
+MOV-065,2026-09-19T14:55:00,cargo,17290.0,45.5,380.0,Pedido comercial,V-13456789,Edgar Alexander Chacón,Activo
+MOV-066,2026-10-09T10:20:00,abono,8190.0,45.5,180.0,Primer abono,V-13456789,Edgar Alexander Chacón,Activo
+MOV-065,2026-09-19T14:55:00,cargo,17290.0,45.5,380.0,Pedido comercial,V-28129563,Yoneilis Ramirez,Activo
+MOV-066,2026-10-09T10:20:00,abono,8190.0,45.5,180.0,Primer abono,V-28129563,Yoneilis Ramirez,Activo

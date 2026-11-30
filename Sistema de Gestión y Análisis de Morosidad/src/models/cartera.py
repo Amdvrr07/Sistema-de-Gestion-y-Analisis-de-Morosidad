@@ -68,7 +68,7 @@ class Cartera:
         return cliente
 
     def agregar_cliente(self, cliente: Cliente) -> None:
-        """Agrega una instancia ``Cliente`` existente evitando duplicados por cédula."""
+        """Agrega una instancia ``Cliente`` existente=-======= evitando duplicados por cédula."""
         if not isinstance(cliente, Cliente):
             raise TypeError("Se esperaba una instancia de Cliente.")
 
