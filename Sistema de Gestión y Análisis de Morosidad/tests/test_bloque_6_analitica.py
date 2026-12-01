@@ -10,6 +10,7 @@ import unittest
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import pandas as pd
 
 from src.analytics import (
     calcular_indicadores_cartera,
@@ -120,6 +121,7 @@ class TestBloque6Analitica(unittest.TestCase):
                 cartera,
                 carpeta_salida=tmp,
                 fecha_referencia=ref,
+                frecuencia_evolucion="W",
             )
 
             kpis = resultado["indicadores"]
@@ -128,6 +130,15 @@ class TestBloque6Analitica(unittest.TestCase):
             self.assertGreater(kpis["tasa_recuperacion_pct"], 0.0)
             self.assertGreater(kpis["clientes_criticos"], 0)
             self.assertTrue(os.path.exists(resultado["csv_clientes"]))
+
+            ruta_excel = resultado["excel_reporte"]
+            self.assertIsNotNone(ruta_excel)
+            self.assertTrue(os.path.exists(ruta_excel))
+            hojas = pd.read_excel(ruta_excel, sheet_name=None)
+            self.assertEqual(set(hojas.keys()), {"Clientes", "Movimientos", "KPIs"})
+            self.assertEqual(len(hojas["Clientes"]), len(cartera))
+            self.assertGreater(len(hojas["Movimientos"]), 0)
+            self.assertGreater(len(hojas["KPIs"]), 15)
 
             for nombre, ruta in resultado["graficos"].items():
                 self.assertTrue(os.path.exists(ruta), f"No se generó el gráfico {nombre}")
@@ -140,8 +151,8 @@ class TestBloque6Analitica(unittest.TestCase):
             graficar_top_morosos(df_cli, cartera.configuracion),
             graficar_matriz_riesgo(df_cli, cartera.configuracion),
             graficar_salud_cartera(df_cli),
-            graficar_evolucion_temporal(df_mov),
-            graficar_impacto_cambiario(cartera, df_mov),
+            graficar_evolucion_temporal(df_mov, frecuencia="W"),
+            graficar_impacto_cambiario(cartera, df_mov, indicadores=kpis),
         ):
             self.assertIsNotNone(fig)
             plt.close(fig)

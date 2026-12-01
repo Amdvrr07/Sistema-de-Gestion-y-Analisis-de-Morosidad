@@ -22,6 +22,7 @@ from src.config.parametros import ConfiguracionGlobal
 from src.models.cartera import Cartera
 from src.analytics.indicadores import (
     calcular_indicadores_cartera,
+    exportar_reporte_excel,
     resumen_evolucion_temporal,
     resumen_top_morosos,
 )
@@ -209,18 +210,54 @@ def graficar_matriz_riesgo(
     ax.set_xlim(-1, max_x)
     ax.set_ylim(0, max_y)
 
-    # Sombreado suave del cuadrante crítico (excede límite Y supera umbral de días)
+    # Sombreado suave del cuadrante sano (abajo-izq) y del cuadrante crítico (arriba-der)
+    ax.axvspan(-1, umbral_dias, ymin=0.0, ymax=limite_usd / max_y, color="#DCFCE7", alpha=0.32)
     ax.axvspan(umbral_dias, max_x, ymin=limite_usd / max_y, ymax=1.0, color="#FEE2E2", alpha=0.35)
+
+    # Etiquetas de los 4 cuadrantes para lectura directa en presentaciones
     ax.text(
         umbral_dias + (max_x - umbral_dias) * 0.03,
         max_y * 0.96,
         "ZONA CRÍTICA\n(Cobro prioritario)",
         ha="left",
         va="top",
-        fontsize=8.8,
+        fontsize=8.6,
         fontweight="bold",
         color="#991B1B",
         bbox={"boxstyle": "round,pad=0.3", "facecolor": "#FEF2F2", "edgecolor": "#FCA5A5", "alpha": 0.9},
+    )
+    ax.text(
+        -0.3,
+        max_y * 0.96,
+        "ALTO MONTO\nRECIENTE",
+        ha="left",
+        va="top",
+        fontsize=7.8,
+        fontweight="bold",
+        color="#92400E",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFFBEB", "edgecolor": "#FCD34D", "alpha": 0.85},
+    )
+    ax.text(
+        max_x * 0.98,
+        limite_usd * 0.14,
+        "MORA PROLONGADA\n(Recordatorio)",
+        ha="right",
+        va="bottom",
+        fontsize=7.8,
+        fontweight="bold",
+        color="#9A3412",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFF7ED", "edgecolor": "#FDBA74", "alpha": 0.85},
+    )
+    ax.text(
+        -0.3,
+        limite_usd * 0.14,
+        "CARTERA SANA",
+        ha="left",
+        va="bottom",
+        fontsize=7.8,
+        fontweight="bold",
+        color="#166534",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#F0FDF4", "edgecolor": "#86EFAC", "alpha": 0.85},
     )
 
     # Etiquetar los 6 clientes con mayor score evitando solapamientos en puntos cercanos
@@ -421,10 +458,12 @@ def graficar_impacto_cambiario(
     cartera: Cartera,
     df_movimientos: pd.DataFrame,
     ruta_salida: str | None = None,
+    indicadores: dict[str, Any] | None = None,
 ) -> Figure:
     """Gráfico 5 (Bonus Venezuela): Valor de cartera sin anclaje USD vs. anclado a tasa BCV."""
     titulo = "Protección de Capital: Control Tradicional en Bs vs. Anclaje en USD (Tasa BCV)"
-    indicadores = calcular_indicadores_cartera(cartera, df_movimientos=df_movimientos)
+    if indicadores is None:
+        indicadores = calcular_indicadores_cartera(cartera, df_movimientos=df_movimientos)
     impacto = indicadores["impacto_cambiario"]
 
     if indicadores["deuda_total_usd"] <= 0:
@@ -437,7 +476,7 @@ def graficar_impacto_cambiario(
 
     categorias = [
         f"Sin anclaje USD\n(Tasa prom. histórica: {impacto['tasa_promedio_historica']:,.2f} Bs)",
-        f"Con Sistema FiaoSmart\n(Tasa BCV vigente: {indicadores['tasa_bcv_vigente']:,.2f} Bs)",
+        f"Con Anclaje USD\n(Tasa BCV vigente: {indicadores['tasa_bcv_vigente']:,.2f} Bs)",
     ]
     valores = [impacto["valor_sin_anclaje_bs"], impacto["valor_actualizado_bs"]]
     colores = ["#94A3B8", COLOR_SAMSUNG]
@@ -485,20 +524,24 @@ def generar_paquete_reportes(
     carpeta_salida: str | None = None,
     fecha_referencia: datetime | str | None = None,
     evaluacion_riesgo: dict[str, dict[str, Any]] | None = None,
+    frecuencia_evolucion: str = "ME",
 ) -> dict[str, Any]:
-    """Genera y exporta el paquete completo de KPIs, CSV analítico y los 5 gráficos PNG.
+    """Genera y exporta KPIs, CSV analítico, libro Excel multi-hoja y los 5 gráficos PNG.
 
     Args:
         cartera: Instancia válida de ``Cartera``.
         carpeta_salida: Carpeta destino (por defecto ``reports/`` en la raíz del proyecto).
         fecha_referencia: Fecha de corte opcional para el cálculo de mora.
         evaluacion_riesgo: Mapa opcional proveniente del Bloque 5 (``MotorRiesgo``).
+        frecuencia_evolucion: Periodicidad del gráfico temporal (``'ME'`` mensual o ``'W'`` semanal).
 
     Returns:
-        Diccionario con ``indicadores``, ``carpeta_salida``, ``csv_clientes`` y ``graficos``.
+        Diccionario con ``indicadores``, ``carpeta_salida``, ``csv_clientes``,
+        ``excel_reporte`` y ``graficos``.
     """
     carpeta = carpeta_salida or CARPETA_REPORTES_DEFAULT
     os.makedirs(carpeta, exist_ok=True)
+    freq = frecuencia_evolucion if frecuencia_evolucion in ("ME", "W") else "ME"
 
     df_clientes = construir_dataframe_clientes(
         cartera,
@@ -516,6 +559,13 @@ def generar_paquete_reportes(
     ruta_csv = os.path.join(carpeta, "resumen_clientes_analitico.csv")
     df_clientes.to_csv(ruta_csv, index=False, encoding="utf-8")
 
+    ruta_excel = exportar_reporte_excel(
+        df_clientes,
+        df_movimientos,
+        indicadores,
+        os.path.join(carpeta, "reporte_morosidad.xlsx"),
+    )
+
     rutas_graficos = {
         "top_morosos": os.path.join(carpeta, "01_top_morosos.png"),
         "matriz_riesgo": os.path.join(carpeta, "02_matriz_riesgo.png"),
@@ -528,8 +578,13 @@ def generar_paquete_reportes(
         graficar_top_morosos(df_clientes, cartera.configuracion, ruta_salida=rutas_graficos["top_morosos"]),
         graficar_matriz_riesgo(df_clientes, cartera.configuracion, ruta_salida=rutas_graficos["matriz_riesgo"]),
         graficar_salud_cartera(df_clientes, ruta_salida=rutas_graficos["salud_cartera"]),
-        graficar_evolucion_temporal(df_movimientos, frecuencia="ME", ruta_salida=rutas_graficos["evolucion_temporal"]),
-        graficar_impacto_cambiario(cartera, df_movimientos, ruta_salida=rutas_graficos["impacto_cambiario"]),
+        graficar_evolucion_temporal(df_movimientos, frecuencia=freq, ruta_salida=rutas_graficos["evolucion_temporal"]),
+        graficar_impacto_cambiario(
+            cartera,
+            df_movimientos,
+            ruta_salida=rutas_graficos["impacto_cambiario"],
+            indicadores=indicadores,
+        ),
     ]
 
     for fig in figuras:
@@ -538,6 +593,7 @@ def generar_paquete_reportes(
     return {
         "carpeta_salida": carpeta,
         "csv_clientes": ruta_csv,
+        "excel_reporte": ruta_excel,
         "graficos": rutas_graficos,
         "indicadores": indicadores,
     }

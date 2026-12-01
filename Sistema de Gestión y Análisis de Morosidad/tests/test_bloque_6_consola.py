@@ -103,8 +103,8 @@ class TestBloque6Consola(unittest.TestCase):
                 "7", "3",
                 # 8. Panel de KPIs
                 "8",
-                # 9. Exportar graficos y CSV a carpeta temporal
-                "9",
+                # 9. Exportar graficos, CSV y Excel (frecuencia Mensual) a carpeta temporal
+                "9", "1",
                 # 10. Cambiar limite de credito a $150 USD
                 "10", "3", "150",
                 # 0. Salir
@@ -120,10 +120,12 @@ class TestBloque6Consola(unittest.TestCase):
             self.assertIn("[ERROR DE NEGOCIO]", salida)
             self.assertIn("PANEL DE INDICADORES FINANCIEROS", salida)
             self.assertIn("Reportes exportados en:", salida)
+            self.assertIn("Reporte Excel :", salida)
             self.assertEqual(cartera.configuracion.limite_credito_usd, 150.0)
             self.assertEqual(num_guardados, 1)
             self.assertTrue(os.path.exists(os.path.join(tmp, "01_top_morosos.png")))
             self.assertTrue(os.path.exists(os.path.join(tmp, "resumen_clientes_analitico.csv")))
+            self.assertTrue(os.path.exists(os.path.join(tmp, "reporte_morosidad.xlsx")))
 
 
 if __name__ == "__main__":

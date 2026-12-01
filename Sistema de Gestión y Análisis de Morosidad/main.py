@@ -48,7 +48,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--reportes",
         action="store_true",
-        help="Genera automaticamente los 5 graficos PNG y el CSV analitico en reports/ y finaliza.",
+        help="Genera automaticamente los 5 graficos PNG, el CSV y el Excel analitico en reports/ y finaliza.",
+    )
+    parser.add_argument(
+        "--frecuencia",
+        choices=["ME", "W"],
+        default="ME",
+        help="Periodicidad de evolucion temporal al exportar reportes ('ME' mensual o 'W' semanal).",
     )
     args = parser.parse_args(argv)
 
@@ -56,9 +62,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.reportes:
         matplotlib.use("Agg")
-        res = generar_paquete_reportes(cartera)
+        res = generar_paquete_reportes(cartera, frecuencia_evolucion=args.frecuencia)
         print(f"[OK] Paquete de reportes generado en: {res['carpeta_salida']}")
         print(f"     CSV analitico: {res['csv_clientes']}")
+        if res.get("excel_reporte"):
+            print(f"     Reporte Excel: {res['excel_reporte']}")
         for nombre, ruta in res["graficos"].items():
             print(f"     Grafico ({nombre}): {ruta}")
         return 0

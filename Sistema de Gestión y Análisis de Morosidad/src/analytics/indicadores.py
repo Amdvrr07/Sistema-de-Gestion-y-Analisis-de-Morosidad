@@ -7,6 +7,7 @@ interactivo (Streamlit) o en el reporte ejecutivo del proyecto SIC 2026.
 from __future__ import annotations
 
 from datetime import datetime
+import os
 from typing import Any
 
 import numpy as np
@@ -252,3 +253,76 @@ def resumen_evolucion_temporal(
     formato = "%Y-%m" if frecuencia in ("ME", "M") else "%Y-%m-%d"
     tabla.insert(0, "periodo", tabla.index.strftime(formato))
     return tabla.reset_index(drop=True)[columnas]
+
+
+def _quitar_zona_horaria_fechas(df: pd.DataFrame) -> pd.DataFrame:
+    """Normaliza columnas datetime eliminando tzinfo para compatibilidad con Excel."""
+    copia = df.copy()
+    for col in copia.columns:
+        if isinstance(copia[col].dtype, pd.DatetimeTZDtype):
+            copia[col] = copia[col].dt.tz_localize(None)
+    return copia
+
+
+def exportar_reporte_excel(
+    df_clientes: pd.DataFrame,
+    df_movimientos: pd.DataFrame,
+    indicadores: dict[str, Any],
+    ruta_salida: str,
+) -> str | None:
+    """Exporta un libro Excel multi-hoja (`Clientes`, `Movimientos`, `KPIs`) con openpyxl.
+
+    Returns:
+        Ruta generada si la exportación tuvo éxito, o ``None`` si falta ``openpyxl``
+        u ocurre un error de escritura.
+    """
+    carpeta = os.path.dirname(os.path.abspath(ruta_salida))
+    if carpeta:
+        os.makedirs(carpeta, exist_ok=True)
+
+    est = indicadores.get("estadisticas_deuda_usd", {})
+    mora = indicadores.get("estadisticas_mora_dias", {})
+    imp = indicadores.get("impacto_cambiario", {})
+
+    filas_kpis = [
+        ("Comercio", indicadores.get("comercio", "")),
+        ("Tasa BCV vigente (Bs/USD)", indicadores.get("tasa_bcv_vigente", 0.0)),
+        ("Límite de crédito (USD)", indicadores.get("limite_credito_usd", 0.0)),
+        ("Umbral días sin abono", indicadores.get("umbral_dias_sin_abono", 0)),
+        ("Total clientes", indicadores.get("total_clientes", 0)),
+        ("Clientes con deuda", indicadores.get("clientes_con_deuda", 0)),
+        ("Clientes críticos", indicadores.get("clientes_criticos", 0)),
+        ("Deuda total activa (USD)", indicadores.get("deuda_total_usd", 0.0)),
+        ("Deuda total activa (Bs)", indicadores.get("deuda_total_bs", 0.0)),
+        ("Total fiado histórico (USD)", indicadores.get("total_cargos_usd", 0.0)),
+        ("Total cobrado histórico (USD)", indicadores.get("total_abonos_usd", 0.0)),
+        ("Tasa de recuperación (%)", indicadores.get("tasa_recuperacion_pct", 0.0)),
+        ("Cartera en riesgo (USD)", indicadores.get("cartera_en_riesgo_usd", 0.0)),
+        ("Cartera en riesgo (%)", indicadores.get("cartera_en_riesgo_pct", 0.0)),
+        ("Concentración Top 5 (%)", indicadores.get("concentracion_top5_pct", 0.0)),
+        ("Deuda promedio (USD)", est.get("promedio", 0.0)),
+        ("Deuda mediana (USD)", est.get("mediana", 0.0)),
+        ("Desviación estándar deuda (USD)", est.get("desviacion_std", 0.0)),
+        ("Percentil 75 deuda (USD)", est.get("percentil_75", 0.0)),
+        ("Percentil 90 deuda (USD)", est.get("percentil_90", 0.0)),
+        ("Deuda máxima (USD)", est.get("maximo", 0.0)),
+        ("Promedio días sin abono", mora.get("promedio_dias_sin_abono", 0.0)),
+        ("Máximo días sin abono", mora.get("max_dias_sin_abono", 0)),
+        ("Tasa promedio histórica (Bs/USD)", imp.get("tasa_promedio_historica", 0.0)),
+        ("Valor sin anclaje (Bs)", imp.get("valor_sin_anclaje_bs", 0.0)),
+        ("Capital protegido BCV (Bs)", imp.get("capital_protegido_bs", 0.0)),
+        ("Variación cambiaria (%)", imp.get("variacion_cambiaria_pct", 0.0)),
+    ]
+    df_kpis = pd.DataFrame(filas_kpis, columns=["Indicador", "Valor"])
+
+    df_cli_xlsx = _quitar_zona_horaria_fechas(df_clientes)
+    df_mov_xlsx = _quitar_zona_horaria_fechas(df_movimientos)
+
+    try:
+        with pd.ExcelWriter(ruta_salida, engine="openpyxl") as writer:
+            df_cli_xlsx.to_excel(writer, sheet_name="Clientes", index=False)
+            df_mov_xlsx.to_excel(writer, sheet_name="Movimientos", index=False)
+            df_kpis.to_excel(writer, sheet_name="KPIs", index=False)
+        return ruta_salida
+    except (ImportError, OSError, ValueError):
+        return None

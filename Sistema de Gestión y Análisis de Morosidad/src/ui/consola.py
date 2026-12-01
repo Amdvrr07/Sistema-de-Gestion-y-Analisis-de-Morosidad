@@ -516,13 +516,19 @@ class InterfazConsola:
 
     def opcion_exportar_reportes(self) -> None:
         self._titulo("9. GENERAR Y EXPORTAR GRAFICOS + REPORTE ANALITICO")
+        sel = self._input("Frecuencia evolucion temporal: [1] Mensual | [2] Semanal [1]: ").strip() or "1"
+        freq = "W" if sel == "2" else "ME"
+
         matplotlib.use("Agg")
         resultado = generar_paquete_reportes(
             self._cartera,
             carpeta_salida=self._carpeta_reportes,
+            frecuencia_evolucion=freq,
         )
         self._output(f"[OK] Reportes exportados en: {resultado['carpeta_salida']}")
         self._output(f"   - CSV analitico : {resultado['csv_clientes']}")
+        if resultado.get("excel_reporte"):
+            self._output(f"   - Reporte Excel : {resultado['excel_reporte']}")
         for nombre, ruta in resultado["graficos"].items():
             self._output(f"   - Grafico ({nombre}): {ruta}")
         plt.close("all")

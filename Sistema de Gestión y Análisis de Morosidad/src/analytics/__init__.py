@@ -15,6 +15,7 @@ from .graficos import (
 )
 from .indicadores import (
     calcular_indicadores_cartera,
+    exportar_reporte_excel,
     resumen_evolucion_temporal,
     resumen_top_morosos,
 )
@@ -27,6 +28,7 @@ __all__ = [
     "construir_dataframe_clientes",
     "construir_dataframe_movimientos",
     "calcular_indicadores_cartera",
+    "exportar_reporte_excel",
     "resumen_top_morosos",
     "resumen_evolucion_temporal",
     "graficar_top_morosos",
