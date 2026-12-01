@@ -165,6 +165,7 @@ class OperacionesNegocio:
         descripcion: str = "",
         tasa_bcv: float | None = None,
         fecha: datetime | str | None = None,
+        permitir_exceder_limite: bool = False,
     ) -> dict[str, Any]:
         """Añade un consumo fiado (cargo) a la cuenta de un cliente.
 
@@ -173,7 +174,8 @@ class OperacionesNegocio:
         - Aplica la tasa BCV vigente de "ConfiguracionGlobal" (o una tasa
           específica si se indica manualmente).
         - Congela la triada "(monto_bs, tasa_bcv, monto_usd)" en el movimiento.
-        - Verifica que el saldo resultante no exceda "limite_credito_usd".
+        - Verifica que el saldo resultante no exceda "limite_credito_usd"
+          (salvo que ``permitir_exceder_limite=True`` tras confirmación).
         - Si el cliente estaba "Solvente", transiciona automáticamente a "Activo"
           e inicia el contador de fecha de deuda.
 
@@ -183,13 +185,17 @@ class OperacionesNegocio:
             descripcion: Detalle de los productos fiados.
             tasa_bcv: Tasa BCV (si es "None", usa la tasa global vigente).
             fecha: Fecha de la operación (por defecto fecha/hora actual).
+            permitir_exceder_limite: Si es ``True``, autoriza el cargo aunque
+                supere ``limite_credito_usd``.
 
         Returns:
-            Diccionario con el detalle del movimiento creado y el nuevo saldo.
+            Diccionario con el detalle del movimiento creado, ``limite_excedido``
+            y el nuevo saldo del cliente.
 
         Errores:
             ClienteNoEncontradoError: Si el cliente no existe.
-            LimiteCreditoExcedidoError: Si supera el tope de crédito en USD.
+            LimiteCreditoExcedidoError: Si supera el tope de crédito en USD y
+                ``permitir_exceder_limite`` es ``False``.
             OperacionNoPermitidaError: Si el cliente está "Archivado".
             MontoInvalidoError / TasaBCVInvalidaError: Si monto o tasa son <= 0.
         """
@@ -199,6 +205,7 @@ class OperacionesNegocio:
             descripcion=descripcion,
             tasa_bcv=tasa_bcv,
             fecha=fecha,
+            permitir_exceder_limite=permitir_exceder_limite,
         )
         cliente = self._cartera.obtener_cliente(cedula)
         return {
@@ -208,6 +215,8 @@ class OperacionesNegocio:
             ),
             "movimiento": movimiento.to_dict(),
             "cliente": self._resumir_cliente(cliente),
+            "limite_excedido": cliente.saldo_usd
+            > self._cartera.configuracion.limite_credito_usd,
         }
 
     def registrar_abono(

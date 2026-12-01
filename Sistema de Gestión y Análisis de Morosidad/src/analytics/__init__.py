@@ -2,7 +2,7 @@
 
 Expone la capa de transformación a DataFrames enriquecidos, cálculo de KPIs con
 Pandas/NumPy y generación de gráficos con Matplotlib/Seaborn desacoplados de la
-interfaz de usuario (reutilizables en consola, reportes PNG y Streamlit).
+interfaz de usuario (reutilizables en consola CLI, reportes PNG y exportación Excel/CSV).
 """
 
 from .graficos import (

@@ -13,6 +13,7 @@ pruebas unitarias automatizadas sin bloquear por teclado.
 from __future__ import annotations
 
 from datetime import datetime
+import os
 from typing import Any, Callable
 
 import matplotlib
@@ -28,7 +29,7 @@ from src.analytics import (
 )
 from src.bcv import obtener_tasa_bcv
 from src.models.cartera import Cartera
-from src.models.excepciones import FiaoSmartError
+from src.models.excepciones import FiaoSmartError, LimiteCreditoExcedidoError
 from src.services.motor_riesgo import (
     SEMAFORO_AMARILLO,
     SEMAFORO_ROJO,
@@ -51,6 +52,7 @@ class InterfazConsola:
         input_fn: Callable[[str], str] = input,
         output_fn: Callable[[str], None] = print,
         carpeta_reportes: str | None = None,
+        abrir_reportes: bool | None = None,
     ) -> None:
         if not isinstance(cartera, Cartera):
             raise TypeError("Se requiere una instancia válida de Cartera.")
@@ -61,6 +63,9 @@ class InterfazConsola:
         self._input = input_fn
         self._output = output_fn
         self._carpeta_reportes = carpeta_reportes
+        self._abrir_reportes: bool = (
+            (input_fn is input) if abrir_reportes is None else abrir_reportes
+        )
 
     # ------------------------------------------------------------------
     # UTILIDADES DE ENTRADA / SALIDA Y PERSISTENCIA
@@ -222,8 +227,9 @@ class InterfazConsola:
         self._output("   6. Archivar o reactivar cliente (borrado logico)")
         self._output("   7. Ranking de morosidad y alertas")
         self._output("   8. Panel de indicadores financieros (KPIs)")
-        self._output("   9. Generar y exportar graficos y reporte CSV (reports/)")
+        self._output("   9. Generar y exportar graficos, CSV y Excel (reports/)")
         self._output("  10. Configuracion global y tasa BCV")
+        self._output("  11. Actualizar datos de cliente (nombre / telefono)")
         self._output("   0. Salir")
         self._linea("-")
 
@@ -242,12 +248,13 @@ class InterfazConsola:
             "8": self.opcion_panel_kpis,
             "9": self.opcion_exportar_reportes,
             "10": self.opcion_configuracion_y_bcv,
+            "11": self.opcion_actualizar_cliente,
         }
 
         while True:
             self._mostrar_menu_principal()
             try:
-                opcion = self._input("Selecciona una opcion [0-10]: ").strip()
+                opcion = self._input("Selecciona una opcion [0-11]: ").strip()
             except (KeyboardInterrupt, EOFError):
                 self._output("\n[INFO] Cerrando el sistema...")
                 break
@@ -258,7 +265,7 @@ class InterfazConsola:
 
             accion = acciones.get(opcion)
             if accion is None:
-                self._output("[AVISO] Opcion no valida. Elige un numero entre 0 y 10.")
+                self._output("[AVISO] Opcion no valida. Elige un numero entre 0 y 11.")
                 continue
 
             try:
@@ -285,6 +292,37 @@ class InterfazConsola:
         self._output(f"[OK] {res['mensaje']}")
         self._persistir_cambios()
 
+    def opcion_actualizar_cliente(self) -> None:
+        self._titulo("11. ACTUALIZAR DATOS DE CLIENTE")
+        cedula = self._resolver_cedula_cliente(
+            "Cedula, nombre o telefono del cliente a editar: ",
+            incluir_archivados=True,
+        )
+        cliente = self._cartera.obtener_cliente(cedula)
+        self._output(
+            f"  Actual -> {cliente.nombre} ({cliente.cedula}) | "
+            f"Tel: {cliente.telefono} | Estado: {cliente.estado}"
+        )
+        nuevo_nombre = self._pedir_texto(
+            "Nuevo nombre (Enter para conservar actual): ",
+            permitir_vacio=True,
+        )
+        nuevo_telefono = self._pedir_texto(
+            "Nuevo telefono (Enter para conservar actual): ",
+            permitir_vacio=True,
+        )
+        if not nuevo_nombre and not nuevo_telefono:
+            self._output("[INFO] No se realizaron cambios en los datos del cliente.")
+            return
+
+        res = self._operaciones.actualizar_datos_cliente(
+            cedula=cedula,
+            nombre=nuevo_nombre or None,
+            telefono=nuevo_telefono or None,
+        )
+        self._output(f"[OK] {res['mensaje']}")
+        self._persistir_cambios()
+
     def opcion_registrar_cargo(self) -> None:
         self._titulo("2. REGISTRAR CARGO (VENTA FIADA)")
         cedula = self._resolver_cedula_cliente("Cedula, nombre o telefono del cliente: ")
@@ -300,13 +338,33 @@ class InterfazConsola:
 
         descripcion = self._pedir_texto("Descripcion (opcional, Enter para omitir): ", permitir_vacio=True)
 
-        res = self._operaciones.registrar_cargo(
-            cedula=cedula,
-            monto_bs=monto_bs,
-            descripcion=descripcion,
-        )
+        try:
+            res = self._operaciones.registrar_cargo(
+                cedula=cedula,
+                monto_bs=monto_bs,
+                descripcion=descripcion,
+            )
+        except LimiteCreditoExcedidoError as exc:
+            self._output(f"[ALERTA DE CREDITO] {exc}")
+            confirmar = (
+                self._input("Deseas autorizar este cargo por encima del limite? [s/N]: ")
+                .strip()
+                .lower()
+            )
+            if confirmar not in ("s", "si", "sí"):
+                self._output("[INFO] Cargo cancelado. No se registro ningun movimiento.")
+                return
+            res = self._operaciones.registrar_cargo(
+                cedula=cedula,
+                monto_bs=monto_bs,
+                descripcion=descripcion,
+                permitir_exceder_limite=True,
+            )
+
         self._motor_riesgo.sincronizar_estados()
         self._output(f"[OK] {res['mensaje']}")
+        if res.get("limite_excedido"):
+            self._output("[AVISO] Cargo autorizado por encima del limite global de credito.")
         cli = self._cartera.obtener_cliente(cedula)
         self._output(
             f"     Saldo actualizado: ${cli.saldo_usd:,.2f} USD "
@@ -581,6 +639,20 @@ class InterfazConsola:
                     f"${fila['abonos_usd']:>11,.2f} ${fila['deuda_neta_acumulada_usd']:>13,.2f}"
                 )
 
+    def _abrir_carpeta_reportes(self, ruta_carpeta: str) -> bool:
+        """Abre la carpeta de reportes en el explorador del sistema (Windows)."""
+        ruta_abs = os.path.abspath(ruta_carpeta)
+        if not os.path.isdir(ruta_abs):
+            return False
+        if hasattr(os, "startfile"):
+            try:
+                os.startfile(ruta_abs)
+                self._output(f"[INFO] Carpeta abierta automaticamente: {ruta_abs}")
+                return True
+            except OSError as exc:
+                self._output(f"[AVISO] No se pudo abrir la carpeta automaticamente: {exc}")
+        return False
+
     def opcion_exportar_reportes(self) -> None:
         self._titulo("9. GENERAR Y EXPORTAR GRAFICOS + REPORTE ANALITICO")
         sel = self._input("Frecuencia evolucion temporal: [1] Mensual | [2] Semanal [1]: ").strip() or "1"
@@ -600,6 +672,8 @@ class InterfazConsola:
         for nombre, ruta in resultado["graficos"].items():
             self._output(f"   - Grafico ({nombre}): {ruta}")
         plt.close("all")
+        if self._abrir_reportes:
+            self._abrir_carpeta_reportes(resultado["carpeta_salida"])
 
     # ------------------------------------------------------------------
     # CONFIGURACIÓN GLOBAL Y TASA BCV (BLOQUES 1 Y 3)

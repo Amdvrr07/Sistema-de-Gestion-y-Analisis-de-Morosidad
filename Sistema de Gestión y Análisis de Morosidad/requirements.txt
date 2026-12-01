@@ -8,6 +8,3 @@ openpyxl>=3.1.0
 # Consulta de tasa oficial BCV (con respaldo offline automático en data/tasa_bcv.json)
 requests>=2.31.0
 pyBCV>=0.2.0
-
-# Interfaz web interactiva opcional (Bloque 6 / Investigación propia)
-streamlit>=1.35.0

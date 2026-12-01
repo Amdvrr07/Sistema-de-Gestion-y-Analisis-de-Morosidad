@@ -1,7 +1,7 @@
 """Bloque 6: Cálculo de indicadores clave (KPIs) y estadística descriptiva (Pandas + NumPy).
 
-Genera métricas listas para ser mostradas tanto en consola como en un dashboard
-interactivo (Streamlit) o en el reporte ejecutivo del proyecto SIC 2026.
+Genera métricas listas para ser mostradas en consola CLI, exportadas a Excel/CSV
+o incluidas en el reporte ejecutivo del proyecto SIC 2026.
 """
 
 from __future__ import annotations

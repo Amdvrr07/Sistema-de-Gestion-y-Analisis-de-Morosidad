@@ -73,10 +73,21 @@ class TestOperacionesNegocio(unittest.TestCase):
         self.assertEqual(res_cargo["cliente"]["saldo_usd"], 50.0)
         self.assertEqual(res_cargo["cliente"]["saldo_bs"], 2500.0)
         self.assertEqual(res_cargo["cliente"]["estado"], ESTADO_ACTIVO)
+        self.assertFalse(res_cargo["limite_excedido"])
 
         # Intentar cargar Bs 3.000 adicionales ($60 USD) supera el límite de $100 USD
         with self.assertRaises(LimiteCreditoExcedidoError):
             self.ops.registrar_cargo("V-20111222", monto_bs=3000.0, descripcion="Exceso")
+
+        # Si el comerciante autoriza expresamente exceder el límite, debe registrarse
+        res_exceso = self.ops.registrar_cargo(
+            "V-20111222",
+            monto_bs=3000.0,
+            descripcion="Exceso autorizado",
+            permitir_exceder_limite=True,
+        )
+        self.assertTrue(res_exceso["limite_excedido"])
+        self.assertEqual(res_exceso["cliente"]["saldo_usd"], 110.0)
 
     def test_abono_parcial_y_liquidacion_total_con_variacion_tasa(self) -> None:
         """Debe respetar la triada cambiaria y pasar a Solvente al liquidar deuda."""

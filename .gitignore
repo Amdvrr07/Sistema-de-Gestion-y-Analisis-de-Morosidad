@@ -22,3 +22,6 @@ Thumbs.db
 
 # Reportes y gráficos autogenerados
 reports/
+
+# Caché local de tasa BCV (generado automáticamente en ejecución online)
+**/data/tasa_bcv.json

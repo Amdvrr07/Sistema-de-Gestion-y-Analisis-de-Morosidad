@@ -68,7 +68,7 @@ class Cartera:
         return cliente
 
     def agregar_cliente(self, cliente: Cliente) -> None:
-        """Agrega una instancia ``Cliente`` existente=-======= evitando duplicados por cédula."""
+        """Agrega una instancia ``Cliente`` existente evitando duplicados por cédula."""
         if not isinstance(cliente, Cliente):
             raise TypeError("Se esperaba una instancia de Cliente.")
 
@@ -150,6 +150,7 @@ class Cartera:
         descripcion: str = "",
         tasa_bcv: float | None = None,
         fecha: datetime | str | None = None,
+        permitir_exceder_limite: bool = False,
     ) -> Movimiento:
         """Registra un cargo (venta fiada) usando la tasa BCV y el límite global vigentes."""
         cliente = self.obtener_cliente(cedula)
@@ -163,9 +164,12 @@ class Cartera:
             descripcion=descripcion,
             fecha=fecha,
         )
+        limite = (
+            None if permitir_exceder_limite else self._configuracion.limite_credito_usd
+        )
         cliente.registrar_movimiento(
             movimiento,
-            limite_credito_usd=self._configuracion.limite_credito_usd,
+            limite_credito_usd=limite,
         )
         return movimiento
 

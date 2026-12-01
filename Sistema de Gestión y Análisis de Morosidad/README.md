@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- |
 | **1** | **Configuración y Parámetros Globales** (`ConfiguracionGlobal`) | Rol 1 | Implementado y probado |
 | **2** | **Modelo de Entidades y Validación** (`Movimiento`, `Cliente`, `Cartera`, validadores y excepciones) | Rol 1 | Implementado y probado |
-| **3** | **Persistencia de Datos y Tasa BCV** (`write_load.py`, `bcv.py`, `datos.py`, `data/`) | Rol 2 | Implementado y probado |
+| **3** | **Persistencia de Datos y Tasa BCV** (`write_load.py`, `bcv.py`, `data/`) | Rol 2 | Implementado y probado |
 | **4** | **Operaciones de Cartera** (`src/services/operaciones_negocio.py`) | Rol 3 | Implementado y probado |
 | **5** | **Motor de Riesgo y Alertas** (`src/services/motor_riesgo.py`) | Rol 3 | Implementado y probado |
 | **6** | **Analítica, Gráficos e Interfaz de Consola** (`src/analytics/`, `src/ui/consola.py`, `main.py`) | Roles 4 y 5 | Implementado y probado |
@@ -29,7 +29,6 @@ Sistema de Gestión y Análisis de Morosidad/
 ├── src/
 │   ├── __init__.py
 │   ├── bcv.py                        # Bloque 3: Consulta BCV en cascada (DolarApi -> pyBCV -> caché)
-│   ├── datos.py                      # Bloque 3: Exportación CSV básica
 │   ├── write_load.py                 # Bloque 3: Persistencia JSON de Cartera y ConfiguracionGlobal
 │   ├── config/
 │   │   ├── __init__.py
@@ -95,7 +94,7 @@ Sistema de Gestión y Análisis de Morosidad/
 
 2. **Resiliencia y sincronización de tasa BCV (`src/bcv.py`):**
   - Consulta la tasa oficial en cascada (`DolarApi` con `timeout=5` -> `pyBCV` -> caché local en `data/tasa_bcv.json`), exigiendo valores numéricos estrictamente positivos y retornando `(tasa, fecha, origen)`.
-  - Persiste la última tasa y fecha válidas en `data/tasa_bcv.json` para operación sin conexión y calcula conversiones de USD a Bs mediante `calcular_usd_a_bcv()`.
+  - Persiste la última tasa y fecha válidas en `data/tasa_bcv.json` para operación sin conexión.
   - Sincroniza `ConfiguracionGlobal` invocando `config.actualizar_tasa_bcv(tasa, fecha=fecha)` y controlando `TasaBCVInvalidaError` cuando la tasa no cumple las reglas.
 
 3. **Vistas tabulares, exportación CSV y pruebas unitarias:**

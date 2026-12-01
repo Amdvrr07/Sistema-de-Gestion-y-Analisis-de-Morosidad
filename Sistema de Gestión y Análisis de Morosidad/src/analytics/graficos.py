@@ -2,7 +2,7 @@
 
 Cada función retorna una instancia ``matplotlib.figure.Figure`` lista para:
 1. Exportarse a PNG de alta resolución en ``reports/`` (para PPT y documentación).
-2. Renderizarse directamente en Streamlit (``st.pyplot(fig)``) o ventanas locales.
+2. Reutilizarse en interfaces gráficas futuras o mostrarse en ventanas locales.
 """
 
 from __future__ import annotations
