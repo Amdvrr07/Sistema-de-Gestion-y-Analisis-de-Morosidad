@@ -1,8 +1,6 @@
 from datetime import datetime
 import json
-import requests
 import os
-from pyBCV import Currency
 from src.config.parametros import ConfiguracionGlobal
 from src.models.excepciones import TasaBCVInvalidaError
 
@@ -16,6 +14,8 @@ def obtener_tasa_bcv():
   """Consulta la tasa oficial en cascada (DolarApi -> pyBCV -> caché local) y retorna `(tasa, fecha, origen)`."""
   # Intento 1: consultar el endpoint oficial en DolarApi con tiempo de espera acotado.
   try:
+    import requests
+
     url = "https://ve.dolarapi.com/v1/dolares"
     respuesta = requests.get(url, timeout=5)
     dato = respuesta.json()
@@ -33,6 +33,8 @@ def obtener_tasa_bcv():
 
   # Intento 2: respaldo usando pyBCV si DolarApi falla o no responde.
   try:
+    from pyBCV import Currency
+
     meses = {
         "enero": 1,
         "febrero": 2,

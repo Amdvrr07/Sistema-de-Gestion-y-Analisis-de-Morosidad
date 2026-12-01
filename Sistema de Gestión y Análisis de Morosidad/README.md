@@ -11,34 +11,55 @@
 | :--- | :--- | :--- | :--- |
 | **1** | **Configuración y Parámetros Globales** (`ConfiguracionGlobal`) | Rol 1 | Implementado y probado |
 | **2** | **Modelo de Entidades y Validación** (`Movimiento`, `Cliente`, `Cartera`, validadores y excepciones) | Rol 1 | Implementado y probado |
-| **3** | Persistencia de Datos y Tasa BCV (JSON/CSV + consulta BCV) | Rol 2 | Implementado y probado |
-| **4** | Operaciones de Cartera (flujos de negocio y casos de uso) | Rol 3 | Por integrar |
-| **5** | Motor de Riesgo y Alertas (scoring y detección de mora) | Rol 3 | Por integrar |
-| **6** | Analítica, Gráficos (Pandas/NumPy/Matplotlib/Seaborn) e Interfaz | Roles 4 y 5 | Por integrar |
+| **3** | **Persistencia de Datos y Tasa BCV** (`write_load.py`, `bcv.py`, `datos.py`, `data/`) | Rol 2 | Implementado y probado |
+| **4** | **Operaciones de Cartera** (`src/services/operaciones_negocio.py`) | Rol 3 | Implementado y probado |
+| **5** | Motor de Riesgo y Alertas (`src/services/motor_riesgo.py`) | Rol 3 | Por integrar |
+| **6** | **Analítica, Gráficos e Interfaz de Consola** (`src/analytics/`, `src/ui/consola.py`, `main.py`) | Roles 4 y 5 | Implementado y probado |
 
 ---
 
 ## Estructura del Repositorio
 
 ```text
-FiaoSmart/
-├── data/                         # Datasets sintéticos y archivos JSON/CSV (Rol 2)
-│   └── .gitkeep
+Sistema de Gestión y Análisis de Morosidad/
+├── data/
+│   ├── base_dato.json                # Dataset sintético (31 clientes, 68 movimientos)
+│   └── tasa_bcv.json                 # Caché offline de la última tasa BCV
+├── reports/                          # Gráficos PNG (150 DPI) y CSV analítico exportados
 ├── src/
 │   ├── __init__.py
+│   ├── bcv.py                        # Bloque 3: Consulta BCV en cascada (DolarApi -> pyBCV -> caché)
+│   ├── datos.py                      # Bloque 3: Exportación CSV básica
+│   ├── write_load.py                 # Bloque 3: Persistencia JSON de Cartera y ConfiguracionGlobal
 │   ├── config/
 │   │   ├── __init__.py
-│   │   └── parametros.py         # Bloque 1: ConfiguracionGlobal
-│   └── models/
+│   │   └── parametros.py             # Bloque 1: ConfiguracionGlobal
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── excepciones.py            # Jerarquía FiaoSmartError
+│   │   ├── validadores.py            # Validación con re, limpieza de strings y Decimal
+│   │   ├── movimiento.py             # Bloque 2: Movimiento con triada inmutable
+│   │   ├── cliente.py                # Bloque 2: Cliente con saldo anclado en USD y borrado lógico
+│   │   └── cartera.py                # Bloque 2: Cartera O(1) por cédula y defaultdict
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── operaciones_negocio.py    # Bloque 4: OperacionesNegocio (casos de uso)
+│   ├── analytics/                    # Bloque 6A: Ciencia de Datos y Visualización
+│   │   ├── __init__.py
+│   │   ├── transformacion.py         # DataFrames enriquecidos (Pandas + NumPy)
+│   │   ├── indicadores.py            # KPIs, percentiles NumPy y protección cambiaria
+│   │   └── graficos.py               # 5 gráficos Matplotlib/Seaborn + exportador
+│   └── ui/                           # Bloque 6B: Interfaz de Consola
 │       ├── __init__.py
-│       ├── excepciones.py        # Jerarquía FiaoSmartError
-│       ├── validadores.py        # Validación con re, limpieza de strings y Decimal
-│       ├── movimiento.py         # Bloque 2: Movimiento con triada inmutable
-│       ├── cliente.py            # Bloque 2: Cliente con saldo anclado en USD y borrado lógico
-│       └── cartera.py            # Bloque 2: Cartera O(1) por cédula y defaultdict
+│       └── consola.py                # Menú interactivo CLI con panel inicial de alertas
 ├── tests/
-│   ├── __init__.py
-│   └── test_bloques_1_2.py       # Suite unittest completa para Bloques 1 y 2
+│   ├── test_bloques_1_2.py
+│   ├── test_bloque_3.py
+│   ├── test_bloque_4_operaciones.py
+│   ├── test_bloque_6_analitica.py
+│   └── test_bloque_6_consola.py
+├── main.py                           # Punto de entrada principal (consola / --offline / --reportes)
+├── requirements.txt                  # Dependencias del proyecto
 └── README.md
 ```
 
@@ -100,11 +121,24 @@ FiaoSmart/
 
 ---
 
-## Ejecución de Pruebas Unitarias
+## Ejecución del Programa y Pruebas Unitarias
 
-Desde la raíz del proyecto (`FiaoSmart/`):
+Desde la raíz del proyecto (`Sistema de Gestión y Análisis de Morosidad/`):
 
 ```bash
+# 1. Instalar dependencias
+pip install -r requirements.txt
+
+# 2. Ejecutar la interfaz de consola (sincronizando tasa BCV)
+python main.py
+
+# 3. Ejecutar en modo offline (usa la última tasa guardada en data/base_dato.json)
+python main.py --offline
+
+# 4. Generar automáticamente los 5 gráficos PNG y el CSV analítico en reports/
+python main.py --offline --reportes
+
+# 5. Ejecutar toda la suite de pruebas unitarias
 python -m unittest discover -s tests -v
 ```
 

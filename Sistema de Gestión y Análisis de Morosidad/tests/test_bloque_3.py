@@ -28,6 +28,25 @@ class TestBloque3Persistencia(unittest.TestCase):
     
     self.assertTrue(os.path.exists(write_load.RUTA_JSON))
 
+  def test_leer_datos_preserva_configuracion_guardada(self):
+    config = ConfiguracionGlobal(
+        tasa_bcv=55.5,
+        limite_credito_usd=250.0,
+        umbral_dias_sin_abono=20,
+        nombre_comercio="Bodega La Esquina",
+    )
+    cartera = Cartera(config)
+    cartera.registrar_cliente("V-12345678", "Ana Pérez", "0414-1234567")
+
+    self.assertTrue(write_load.escribir_datos(cartera))
+    recuperada = write_load.leer_datos(sincronizar_bcv=False)
+
+    self.assertEqual(recuperada.configuracion.nombre_comercio, "Bodega La Esquina")
+    self.assertEqual(recuperada.configuracion.limite_credito_usd, 250.0)
+    self.assertEqual(recuperada.configuracion.umbral_dias_sin_abono, 20)
+    self.assertEqual(recuperada.configuracion.tasa_bcv, 55.5)
+    self.assertEqual(len(recuperada), 1)
+
   def test_dataframe_con_movimientos_vacio(self):
     config = ConfiguracionGlobal(40.0)
     cartera = Cartera(config)
