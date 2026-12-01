@@ -1,22 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-import importlib
-import pkgutil
-import src
-from src.models import cartera as _mod_cartera
-
-ConfiguracionGlobal = getattr(_mod_cartera, "ConfiguracionGlobal", None)
-if ConfiguracionGlobal is None:
-    for _, _nombre, _ in pkgutil.walk_packages(src.__path__, "src."):
-        try:
-            _m = importlib.import_module(_nombre)
-            if hasattr(_m, "ConfiguracionGlobal"):
-                ConfiguracionGlobal = _m.ConfiguracionGlobal
-                break
-        except Exception:
-            pass
-
+from src.config.parametros import ConfiguracionGlobal
 from src.models.cartera import Cartera
 from src.models.cliente import ESTADO_EN_ALERTA
 from src.models.excepciones import OperacionNoPermitidaError

@@ -29,6 +29,12 @@ from src.analytics import (
 from src.bcv import obtener_tasa_bcv
 from src.models.cartera import Cartera
 from src.models.excepciones import FiaoSmartError
+from src.services.motor_riesgo import (
+    SEMAFORO_AMARILLO,
+    SEMAFORO_ROJO,
+    SEMAFORO_VERDE,
+    MotorRiesgo,
+)
 from src.services.operaciones_negocio import OperacionesNegocio
 from src.write_load import escribir_datos
 
@@ -50,6 +56,7 @@ class InterfazConsola:
             raise TypeError("Se requiere una instancia válida de Cartera.")
         self._cartera: Cartera = cartera
         self._operaciones: OperacionesNegocio = OperacionesNegocio(cartera)
+        self._motor_riesgo: MotorRiesgo = MotorRiesgo(self._operaciones)
         self._guardar_callback = guardar_callback
         self._input = input_fn
         self._output = output_fn
@@ -106,14 +113,54 @@ class InterfazConsola:
         else:
             self._output("[AVISO] No se pudieron guardar los cambios en disco.")
 
+    def _resolver_cedula_cliente(
+        self,
+        mensaje: str = "Cedula, nombre o telefono del cliente: ",
+        incluir_archivados: bool = False,
+    ) -> str:
+        """Permite ubicar un cliente por cédula exacta O(1) o por búsqueda parcial."""
+        entrada = self._pedir_texto(mensaje)
+        if self._cartera.existe_cliente(entrada):
+            return entrada
+
+        coincidencias = self._motor_riesgo.buscar_clientes(
+            entrada, incluir_archivados=incluir_archivados
+        )
+        if not coincidencias:
+            return entrada
+        if len(coincidencias) == 1:
+            cliente = coincidencias[0]
+            self._output(f"  [INFO] Cliente seleccionado: {cliente.nombre} ({cliente.cedula})")
+            return cliente.cedula
+
+        self._output(f"  Se encontraron {len(coincidencias)} coincidencias:")
+        for idx, cliente in enumerate(coincidencias, start=1):
+            self._output(
+                f"   [{idx}] {cliente.nombre} ({cliente.cedula}) | "
+                f"Estado: {cliente.estado} | Saldo: ${cliente.saldo_usd:,.2f} USD"
+            )
+        while True:
+            sel = self._input(f"Elige un cliente [1-{len(coincidencias)}]: ").strip()
+            try:
+                pos = int(sel)
+                if 1 <= pos <= len(coincidencias):
+                    return coincidencias[pos - 1].cedula
+            except ValueError:
+                pass
+            self._output(f"[AVISO] Selecciona un numero entre 1 y {len(coincidencias)}.")
+
     # ------------------------------------------------------------------
     # PANEL INICIAL DE ALERTAS Y MENÚ PRINCIPAL
     # ------------------------------------------------------------------
 
     def mostrar_panel_inicio(self) -> None:
-        """Muestra el resumen ejecutivo y las alertas críticas apenas arranca el sistema."""
+        """Muestra el resumen ejecutivo y las alertas de MotorRiesgo al arrancar."""
         config = self._cartera.configuracion
-        df_cli = construir_dataframe_clientes(self._cartera)
+        # Sincroniza 'En Alerta' solo en memoria; el JSON se guarda al operar.
+        panel = self._motor_riesgo.resumen_panel_alertas()
+        df_cli = construir_dataframe_clientes(
+            self._cartera, motor_riesgo=self._motor_riesgo
+        )
         df_mov = construir_dataframe_movimientos(self._cartera)
         kpis = calcular_indicadores_cartera(self._cartera, df_cli, df_mov)
 
@@ -128,48 +175,39 @@ class InterfazConsola:
         self._linea("-")
         self._output(
             f"  Clientes: {kpis['total_clientes']} "
-            f"(Con deuda: {kpis['clientes_con_deuda']} | Criticos: {kpis['clientes_criticos']})"
+            f"(Con deuda: {panel['total_con_deuda']} | "
+            f"Rojo: {panel['en_rojo']} | Amarillo: {panel['en_amarillo']} | Verde: {panel['en_verde']})"
         )
         self._output(
             f"  Deuda total activa: ${kpis['deuda_total_usd']:,.2f} USD  "
             f"(Bs {kpis['deuda_total_bs']:,.2f})"
         )
         self._output(
-            f"  Tasa de recuperacion: {kpis['tasa_recuperacion_pct']:.1f}%  |  "
-            f"Capital protegido BCV: +Bs {kpis['impacto_cambiario']['capital_protegido_bs']:,.2f}"
+            f"  En riesgo (Rojo+Amarillo): ${panel['deuda_en_riesgo_usd']:,.2f} USD  |  "
+            f"Tasa recuperacion: {kpis['tasa_recuperacion_pct']:.1f}%  |  "
+            f"Protegido BCV: +Bs {kpis['impacto_cambiario']['capital_protegido_bs']:,.2f}"
         )
 
-        # Panel de alertas tempranas (Top 5 clientes críticos)
-        if not df_cli.empty:
-            criticos = df_cli[
-                (df_cli["nivel_riesgo"] == "Rojo")
-                | (df_cli["excede_limite"])
-                | (df_cli["en_mora_tiempo"])
-            ]
-            if not criticos.empty:
-                self._linea("-")
+        alertas = panel["alertas"]
+        if alertas:
+            self._linea("-")
+            self._output(
+                f"  [ALERTAS ACTIVAS: {len(alertas)} cliente(s) en riesgo Rojo/Amarillo]"
+            )
+            for ev in alertas[:5]:
+                motivos_txt = " | ".join(ev["motivos"]) if ev["motivos"] else "RIESGO ALTO"
                 self._output(
-                    f"  [ALERTAS ACTIVAS: {len(criticos)} cliente(s) requieren seguimiento inmediato]"
+                    f"   * [{ev['semaforo'].upper()}] {ev['nombre']} ({ev['cedula']}) -> "
+                    f"${ev['saldo_usd']:,.2f} USD (Bs {ev['saldo_bs']:,.2f}) "
+                    f"[{motivos_txt}]"
                 )
-                for _, fila in criticos.head(5).iterrows():
-                    motivos: list[str] = []
-                    if fila["excede_limite"]:
-                        motivos.append("SOBREGIRO")
-                    if fila["en_mora_tiempo"]:
-                        motivos.append(f"MORA {int(fila['dias_sin_abono'])}d")
-                    etiqueta_motivo = " + ".join(motivos) if motivos else "RIESGO ALTO"
-                    self._output(
-                        f"   * {fila['nombre']} ({fila['cedula']}) -> "
-                        f"${fila['saldo_usd']:,.2f} USD (Bs {fila['saldo_bs']:,.2f}) "
-                        f"[{etiqueta_motivo}]"
-                    )
-                if len(criticos) > 5:
-                    self._output(
-                        f"   ... y {len(criticos) - 5} cliente(s) mas (ver opcion 7: Ranking y alertas)."
-                    )
-            else:
-                self._linea("-")
-                self._output("  [OK] No hay clientes en alerta critica actualmente.")
+            if len(alertas) > 5:
+                self._output(
+                    f"   ... y {len(alertas) - 5} cliente(s) mas (ver opcion 7: Ranking y alertas)."
+                )
+        else:
+            self._linea("-")
+            self._output("  [OK] No hay clientes en alerta (Rojo/Amarillo) actualmente.")
 
     def _mostrar_menu_principal(self) -> None:
         self._output("")
@@ -249,7 +287,7 @@ class InterfazConsola:
 
     def opcion_registrar_cargo(self) -> None:
         self._titulo("2. REGISTRAR CARGO (VENTA FIADA)")
-        cedula = self._pedir_texto("Cedula del cliente: ")
+        cedula = self._resolver_cedula_cliente("Cedula, nombre o telefono del cliente: ")
         moneda = self._input("Ingresar monto en [1] Bolivares (Bs) o [2] Dolares (USD) [1]: ").strip() or "1"
 
         tasa = self._cartera.configuracion.tasa_bcv
@@ -267,17 +305,18 @@ class InterfazConsola:
             monto_bs=monto_bs,
             descripcion=descripcion,
         )
+        self._motor_riesgo.sincronizar_estados()
         self._output(f"[OK] {res['mensaje']}")
-        cli = res["cliente"]
+        cli = self._cartera.obtener_cliente(cedula)
         self._output(
-            f"     Saldo actualizado: ${cli['saldo_usd']:,.2f} USD "
-            f"(Bs {cli['saldo_bs']:,.2f}) | Estado: {cli['estado']}"
+            f"     Saldo actualizado: ${cli.saldo_usd:,.2f} USD "
+            f"(Bs {cli.calcular_saldo_bs(tasa):,.2f}) | Estado: {cli.estado}"
         )
         self._persistir_cambios()
 
     def opcion_registrar_abono(self) -> None:
         self._titulo("3. REGISTRAR ABONO / LIQUIDAR DEUDA")
-        cedula = self._pedir_texto("Cedula del cliente: ")
+        cedula = self._resolver_cedula_cliente("Cedula, nombre o telefono del cliente: ")
         estado_previo = self._operaciones.consultar_estado_cuenta(cedula)
         fin = estado_previo["resumen_financiero"]
         self._output(
@@ -314,19 +353,26 @@ class InterfazConsola:
                 descripcion=descripcion,
             )
 
+        self._motor_riesgo.sincronizar_estados()
         self._output(f"[OK] {res['mensaje']}")
         self._persistir_cambios()
 
     def opcion_consultar_estado_cuenta(self) -> None:
         self._titulo("4. ESTADO DE CUENTA DETALLADO")
-        cedula = self._pedir_texto("Cedula del cliente: ")
-        detalle = self._operaciones.consultar_estado_cuenta(cedula)
+        cedula = self._resolver_cedula_cliente(
+            "Cedula, nombre o telefono del cliente: ", incluir_archivados=True
+        )
+        detalle = self._motor_riesgo.consultar_estado_con_riesgo(cedula)
         cli = detalle["cliente"]
         fin = detalle["resumen_financiero"]
+        ev = detalle["evaluacion_riesgo"]
 
         self._linea("-")
         self._output(f"  Cliente : {cli['nombre']} ({cli['cedula']})")
-        self._output(f"  Telefono: {cli['telefono']}  |  Estado: {cli['estado']}")
+        self._output(
+            f"  Telefono: {cli['telefono']}  |  Estado: {cli['estado']}  |  "
+            f"Semaforo: {ev['semaforo']} (Indice: {ev['indice_riesgo']:.1f}/100)"
+        )
         self._output(
             f"  Saldo   : ${fin['saldo_pendiente_usd']:,.2f} USD  "
             f"(Bs {fin['saldo_pendiente_bs']:,.2f} @ {detalle['tasa_bcv_vigente']:,.2f} Bs/USD)"
@@ -337,9 +383,10 @@ class InterfazConsola:
         )
         self._output(
             f"  Mora    : {fin['dias_sin_abono']} dias sin abono "
-            f"(Umbral: {fin['umbral_dias_mora']} dias)  |  "
-            f"En mora: {'SI' if fin['en_mora_por_tiempo'] else 'NO'}"
+            f"(Antiguedad deuda: {ev['dias_deuda']} d | Umbral: {fin['umbral_dias_mora']} d)"
         )
+        if ev["motivos"]:
+            self._output(f"  Alertas : {' | '.join(ev['motivos'])}")
         self._output(
             f"  Historico: Cargos ${fin['total_cargos_historicos_usd']:,.2f} USD  |  "
             f"Abonos ${fin['total_abonos_historicos_usd']:,.2f} USD"
@@ -359,27 +406,15 @@ class InterfazConsola:
                     f"(Bs {mov['monto_bs']:,.2f} @ {mov['tasa_bcv']:,.2f}){desc}"
                 )
 
-        if fin["saldo_pendiente_usd"] > 0:
+        if fin["saldo_pendiente_usd"] > 0 and cli["estado"] != "Archivado":
             generar_msg = self._input("\nGenerar recordatorio de pago para WhatsApp? [s/N]: ").strip().lower()
             if generar_msg == "s":
-                mensaje_wa = self._construir_recordatorio_whatsapp(detalle)
+                wa = self._motor_riesgo.generar_recordatorio_whatsapp(cli["cedula"])
                 self._linea("-")
                 self._output("  MENSAJE LISTO PARA COPIAR A WHATSAPP:")
-                self._output(mensaje_wa)
+                self._output(wa["mensaje"])
+                self._output(f"  ENLACE DIRECTO: {wa['enlace_whatsapp']}")
                 self._linea("-")
-
-    @staticmethod
-    def _construir_recordatorio_whatsapp(detalle: dict[str, Any]) -> str:
-        cli = detalle["cliente"]
-        fin = detalle["resumen_financiero"]
-        return (
-            f"Hola {cli['nombre']}, te saludamos de {detalle['comercio']}. "
-            f"Te recordamos amablemente que tu cuenta presenta un saldo pendiente de "
-            f"${fin['saldo_pendiente_usd']:,.2f} USD "
-            f"(equivalente a Bs {fin['saldo_pendiente_bs']:,.2f} a tasa BCV de "
-            f"Bs {detalle['tasa_bcv_vigente']:,.2f}), con {fin['dias_sin_abono']} dias "
-            f"desde el ultimo movimiento. Quedamos atentos a tu abono. Gracias por tu confianza!"
-        )
 
     def opcion_listar_clientes(self) -> None:
         self._titulo("5. LISTADO DE CLIENTES")
@@ -413,7 +448,10 @@ class InterfazConsola:
     def opcion_archivar_o_reactivar(self) -> None:
         self._titulo("6. ARCHIVAR O REACTIVAR CLIENTE (BORRADO LOGICO)")
         accion = self._input("[1] Archivar cliente | [2] Reactivar cliente archivado: ").strip()
-        cedula = self._pedir_texto("Cedula del cliente: ")
+        cedula = self._resolver_cedula_cliente(
+            "Cedula, nombre o telefono del cliente: ",
+            incluir_archivados=(accion == "2"),
+        )
 
         if accion == "1":
             res = self._operaciones.cerrar_o_archivar_cuenta(cedula, permitir_con_deuda=False)
@@ -421,64 +459,93 @@ class InterfazConsola:
             self._persistir_cambios()
         elif accion == "2":
             res = self._operaciones.reactivar_cuenta(cedula)
+            self._motor_riesgo.sincronizar_estados()
             self._output(f"[OK] {res['mensaje']}")
             self._persistir_cambios()
         else:
             self._output("[AVISO] Accion no reconocida.")
 
     # ------------------------------------------------------------------
-    # OPCIONES DE RIESGO, ANALÍTICA Y GRÁFICOS (BLOQUE 6)
+    # OPCIONES DE RIESGO, ANALÍTICA Y GRÁFICOS (BLOQUES 5 Y 6)
     # ------------------------------------------------------------------
 
     def opcion_ranking_y_alertas(self) -> None:
-        self._titulo("7. RANKING DE MOROSIDAD Y SEMAFORO DE RIESGO")
-        self._output("  Ordenar por: [1] Mayor deuda USD/Bs | [2] Mas dias sin abono | [3] Mayor score de riesgo")
+        self._titulo("7. RANKING DE MOROSIDAD Y SEMAFORO DE RIESGO (BLOQUE 5)")
+        self._output(
+            "  Ordenar por: [1] Mayor deuda USD/Bs | [2] Mas dias sin abono | "
+            "[3] Mayor indice de riesgo | [4] Mayor antiguedad total"
+        )
         sel = self._input("Criterio [1]: ").strip() or "1"
-        mapa_criterio = {"1": "saldo_usd", "2": "dias_sin_abono", "3": "score_riesgo"}
-        criterio = mapa_criterio.get(sel, "saldo_usd")
+        mapa_criterio = {
+            "1": "monto",
+            "2": "dias_sin_abono",
+            "3": "riesgo",
+            "4": "antiguedad",
+        }
+        criterio = mapa_criterio.get(sel, "monto")
 
-        df_cli = construir_dataframe_clientes(self._cartera)
-        top = resumen_top_morosos(df_cli, top_n=15, ordenar_por=criterio)
+        self._output("  Filtrar semaforo: [1] Todos | [2] Rojo | [3] Amarillo | [4] Verde")
+        filtro_sem = self._input("Filtro [1]: ").strip() or "1"
+        mapa_semaforo = {
+            "2": SEMAFORO_ROJO,
+            "3": SEMAFORO_AMARILLO,
+            "4": SEMAFORO_VERDE,
+        }
+        semaforo_sel = mapa_semaforo.get(filtro_sem)
 
-        if top.empty:
-            self._output("  [OK] No hay clientes con deuda pendiente actualmente.")
+        if semaforo_sel is not None:
+            evaluaciones = self._motor_riesgo.filtrar_morosos(semaforo=semaforo_sel)[:15]
+        else:
+            evaluaciones = self._motor_riesgo.ranking_morosos(criterio=criterio, top=15)
+
+        if not evaluaciones:
+            self._output("  [OK] No hay clientes con deuda que coincidan con el filtro.")
             return
 
         self._linea("-")
         self._output(
-            f"  {'#':>2s} {'RIESGO':8s} {'NOMBRE':24s} {'USD':>9s} {'DIAS':>5s} {'CUPO%':>7s} {'SCORE':>6s}"
+            f"  {'#':>2s} {'SEMAFORO':9s} {'NOMBRE':22s} {'USD':>9s} {'SIN AB.':>7s} {'DEUDA':>6s} {'CUPO%':>7s} {'INDICE':>7s}"
         )
         self._linea("-")
-        for i, (_, fila) in enumerate(top.iterrows(), start=1):
-            nombre_corto = str(fila["nombre"])[:23]
+        for i, ev in enumerate(evaluaciones, start=1):
+            nombre_corto = ev.nombre[:21]
             self._output(
-                f"  {i:>2d} {str(fila['nivel_riesgo']).upper():8s} {nombre_corto:24s} "
-                f"${fila['saldo_usd']:>8,.2f} {int(fila['dias_sin_abono']):>5d} "
-                f"{fila['porcentaje_cupo']:>6.1f}% {fila['score_riesgo']:>6.1f}"
+                f"  {i:>2d} {ev.semaforo.upper():9s} {nombre_corto:22s} "
+                f"${ev.saldo_usd:>8,.2f} {ev.dias_sin_abono:>6d}d {ev.dias_deuda:>5d}d "
+                f"{ev.porcentaje_limite:>6.1f}% {ev.indice_riesgo:>7.1f}"
             )
 
     def opcion_panel_kpis(self) -> None:
         self._titulo("8. PANEL DE INDICADORES FINANCIEROS (PANDAS + NUMPY)")
-        df_cli = construir_dataframe_clientes(self._cartera)
+        df_cli = construir_dataframe_clientes(
+            self._cartera, motor_riesgo=self._motor_riesgo
+        )
         df_mov = construir_dataframe_movimientos(self._cartera)
         kpis = calcular_indicadores_cartera(self._cartera, df_cli, df_mov)
         est = kpis["estadisticas_deuda_usd"]
         mora = kpis["estadisticas_mora_dias"]
         imp = kpis["impacto_cambiario"]
 
-        self._output(f"  Comercio              : {kpis['comercio']}")
-        self._output(f"  Clientes registrados  : {kpis['total_clientes']} (Con deuda: {kpis['clientes_con_deuda']})")
-        self._output(f"  Distribucion riesgo   : {kpis['conteo_por_nivel_riesgo']}")
-        self._linea("-")
-        self._output(f"  Deuda total activa    : ${kpis['deuda_total_usd']:,.2f} USD  /  Bs {kpis['deuda_total_bs']:,.2f}")
-        self._output(f"  Total fiado historico : ${kpis['total_cargos_usd']:,.2f} USD")
-        self._output(f"  Total cobrado         : ${kpis['total_abonos_usd']:,.2f} USD")
-        self._output(f"  Tasa de recuperacion  : {kpis['tasa_recuperacion_pct']:.2f} %")
+        self._output(f"  Comercio               : {kpis['comercio']}")
         self._output(
-            f"  Cartera en riesgo     : ${kpis['cartera_en_riesgo_usd']:,.2f} USD "
+            f"  Clientes registrados   : {kpis['total_clientes']} "
+            f"(Con deuda: {kpis['clientes_con_deuda']} | En riesgo: {kpis['clientes_en_riesgo']})"
+        )
+        self._output(f"  Semaforo (Bloque 5)    : {kpis['conteo_por_semaforo']}")
+        self._linea("-")
+        self._output(f"  Deuda total activa     : ${kpis['deuda_total_usd']:,.2f} USD  /  Bs {kpis['deuda_total_bs']:,.2f}")
+        self._output(f"  Total fiado historico  : ${kpis['total_cargos_usd']:,.2f} USD")
+        self._output(f"  Total cobrado          : ${kpis['total_abonos_usd']:,.2f} USD")
+        self._output(f"  Tasa de recuperacion   : {kpis['tasa_recuperacion_pct']:.2f} %")
+        self._output(
+            f"  En riesgo (Rojo+Amar.) : ${kpis['cartera_en_riesgo_usd']:,.2f} USD "
             f"({kpis['cartera_en_riesgo_pct']:.2f} %)"
         )
-        self._output(f"  Concentracion Top 5   : {kpis['concentracion_top5_pct']:.2f} % de la deuda total")
+        self._output(
+            f"  Critica (solo Rojo)    : ${kpis['cartera_critica_rojo_usd']:,.2f} USD "
+            f"({kpis['cartera_critica_rojo_pct']:.2f} %)"
+        )
+        self._output(f"  Concentracion Top 5    : {kpis['concentracion_top5_pct']:.2f} % de la deuda total")
         self._linea("-")
         self._output("  ESTADISTICAS DE DEUDA ACTIVA (NumPy):")
         self._output(
@@ -523,6 +590,7 @@ class InterfazConsola:
         resultado = generar_paquete_reportes(
             self._cartera,
             carpeta_salida=self._carpeta_reportes,
+            motor_riesgo=self._motor_riesgo,
             frecuencia_evolucion=freq,
         )
         self._output(f"[OK] Reportes exportados en: {resultado['carpeta_salida']}")

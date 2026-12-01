@@ -13,7 +13,7 @@
 | **2** | **Modelo de Entidades y Validación** (`Movimiento`, `Cliente`, `Cartera`, validadores y excepciones) | Rol 1 | Implementado y probado |
 | **3** | **Persistencia de Datos y Tasa BCV** (`write_load.py`, `bcv.py`, `datos.py`, `data/`) | Rol 2 | Implementado y probado |
 | **4** | **Operaciones de Cartera** (`src/services/operaciones_negocio.py`) | Rol 3 | Implementado y probado |
-| **5** | Motor de Riesgo y Alertas (`src/services/motor_riesgo.py`) | Rol 3 | Por integrar |
+| **5** | **Motor de Riesgo y Alertas** (`src/services/motor_riesgo.py`) | Rol 3 | Implementado y probado |
 | **6** | **Analítica, Gráficos e Interfaz de Consola** (`src/analytics/`, `src/ui/consola.py`, `main.py`) | Roles 4 y 5 | Implementado y probado |
 
 ---
@@ -43,19 +43,21 @@ Sistema de Gestión y Análisis de Morosidad/
 │   │   └── cartera.py                # Bloque 2: Cartera O(1) por cédula y defaultdict
 │   ├── services/
 │   │   ├── __init__.py
-│   │   └── operaciones_negocio.py    # Bloque 4: OperacionesNegocio (casos de uso)
+│   │   ├── operaciones_negocio.py    # Bloque 4: OperacionesNegocio (casos de uso)
+│   │   └── motor_riesgo.py           # Bloque 5: MotorRiesgo (semáforo, ranking, alertas, WhatsApp)
 │   ├── analytics/                    # Bloque 6A: Ciencia de Datos y Visualización
 │   │   ├── __init__.py
-│   │   ├── transformacion.py         # DataFrames enriquecidos (Pandas + NumPy)
-│   │   ├── indicadores.py            # KPIs, percentiles NumPy y protección cambiaria
+│   │   ├── transformacion.py         # DataFrames enriquecidos desde MotorRiesgo (Pandas)
+│   │   ├── indicadores.py            # KPIs, percentiles NumPy, protección BCV y Excel
 │   │   └── graficos.py               # 5 gráficos Matplotlib/Seaborn + exportador
 │   └── ui/                           # Bloque 6B: Interfaz de Consola
 │       ├── __init__.py
-│       └── consola.py                # Menú interactivo CLI con panel inicial de alertas
+│       └── consola.py                # Menú interactivo CLI integrado con MotorRiesgo
 ├── tests/
 │   ├── test_bloques_1_2.py
 │   ├── test_bloque_3.py
 │   ├── test_bloque_4_operaciones.py
+│   ├── test_bloque_5.py
 │   ├── test_bloque_6_analitica.py
 │   └── test_bloque_6_consola.py
 ├── main.py                           # Punto de entrada principal (consola / --offline / --reportes)

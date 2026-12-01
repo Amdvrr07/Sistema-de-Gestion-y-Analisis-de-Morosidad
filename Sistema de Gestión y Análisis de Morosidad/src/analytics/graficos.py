@@ -20,6 +20,14 @@ import seaborn as sns
 
 from src.config.parametros import ConfiguracionGlobal
 from src.models.cartera import Cartera
+from src.models.cliente import ESTADO_ARCHIVADO
+from src.services.motor_riesgo import (
+    SEMAFORO_AMARILLO,
+    SEMAFORO_ROJO,
+    SEMAFORO_SIN_DEUDA,
+    SEMAFORO_VERDE,
+    MotorRiesgo,
+)
 from src.analytics.indicadores import (
     calcular_indicadores_cartera,
     exportar_reporte_excel,
@@ -36,11 +44,11 @@ COLOR_NAVY = "#0D2554"
 COLOR_SAMSUNG = "#1428A0"
 COLOR_AZUL_SUAVE = "#3B82F6"
 PALETA_RIESGO: dict[str, str] = {
-    "Rojo": "#DC2626",
-    "Amarillo": "#D97706",
-    "Verde": "#16A34A",
-    "Solvente": "#2563EB",
-    "Archivado": "#64748B",
+    SEMAFORO_ROJO: "#DC2626",
+    SEMAFORO_AMARILLO: "#D97706",
+    SEMAFORO_VERDE: "#16A34A",
+    SEMAFORO_SIN_DEUDA: "#2563EB",
+    ESTADO_ARCHIVADO: "#64748B",
 }
 
 DIRECTORIO_ACTUAL = os.path.dirname(os.path.abspath(__file__))
@@ -103,7 +111,7 @@ def graficar_top_morosos(
 
     _aplicar_estilo_base()
     top_plot = top.iloc[::-1].reset_index(drop=True)
-    colores = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in top_plot["nivel_riesgo"]]
+    colores = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in top_plot["semaforo"]]
 
     fig, ax = plt.subplots(figsize=(10.5, max(4.8, 0.52 * len(top_plot) + 1.6)))
     barras = ax.barh(
@@ -177,9 +185,9 @@ def graficar_matriz_riesgo(
         data=deudores,
         x="dias_sin_abono",
         y="saldo_usd",
-        hue="nivel_riesgo",
+        hue="semaforo",
         palette=PALETA_RIESGO,
-        size="score_riesgo",
+        size="indice_riesgo",
         sizes=(80, 280),
         alpha=0.88,
         edgecolor="#0F172A",
@@ -260,8 +268,8 @@ def graficar_matriz_riesgo(
         bbox={"boxstyle": "round,pad=0.25", "facecolor": "#F0FDF4", "edgecolor": "#86EFAC", "alpha": 0.85},
     )
 
-    # Etiquetar los 6 clientes con mayor score evitando solapamientos en puntos cercanos
-    etiquetar = deudores.nlargest(6, "score_riesgo")
+    # Etiquetar los 6 clientes con mayor índice de riesgo evitando solapamientos en puntos cercanos
+    etiquetar = deudores.nlargest(6, "indice_riesgo")
     posiciones_previas: list[tuple[float, float]] = []
     offsets_disponibles = [(7, 6), (7, -13), (-82, 6), (-82, -13), (7, 16), (-82, 16)]
     for _, fila in etiquetar.iterrows():
@@ -309,23 +317,23 @@ def graficar_salud_cartera(
         return fig
 
     _aplicar_estilo_base()
-    orden = ["Solvente", "Verde", "Amarillo", "Rojo", "Archivado"]
+    orden = [SEMAFORO_SIN_DEUDA, SEMAFORO_VERDE, SEMAFORO_AMARILLO, SEMAFORO_ROJO, ESTADO_ARCHIVADO]
     resumen = (
-        df_clientes.groupby("nivel_riesgo", as_index=False)
+        df_clientes.groupby("semaforo", as_index=False)
         .agg(cantidad=("cedula", "count"), deuda_usd=("saldo_usd", "sum"))
     )
-    resumen["orden"] = resumen["nivel_riesgo"].apply(
+    resumen["orden"] = resumen["semaforo"].apply(
         lambda x: orden.index(x) if x in orden else len(orden)
     )
     resumen = resumen.sort_values("orden").reset_index(drop=True)
-    colores = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in resumen["nivel_riesgo"]]
+    colores = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in resumen["semaforo"]]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.9))
 
     # Panel izquierdo: gráfico de dona por cantidad de clientes
     wedges, texts, autotexts = ax1.pie(
         resumen["cantidad"],
-        labels=resumen["nivel_riesgo"],
+        labels=resumen["semaforo"],
         colors=colores,
         autopct=lambda pct: f"{pct:.1f}%" if pct >= 4 else "",
         startangle=140,
@@ -355,8 +363,8 @@ def graficar_salud_cartera(
         ax2.text(0.5, 0.5, "Sin deuda pendiente", ha="center", va="center", color="#475569")
         ax2.axis("off")
     else:
-        colores_deuda = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in con_deuda["nivel_riesgo"]]
-        barras = ax2.bar(con_deuda["nivel_riesgo"], con_deuda["deuda_usd"], color=colores_deuda, width=0.55)
+        colores_deuda = [PALETA_RIESGO.get(n, COLOR_SAMSUNG) for n in con_deuda["semaforo"]]
+        barras = ax2.bar(con_deuda["semaforo"], con_deuda["deuda_usd"], color=colores_deuda, width=0.55)
         max_deuda = float(con_deuda["deuda_usd"].max())
         ax2.set_ylim(0, max_deuda * 1.2)
         for barra, monto in zip(barras, con_deuda["deuda_usd"]):
@@ -523,7 +531,7 @@ def generar_paquete_reportes(
     cartera: Cartera,
     carpeta_salida: str | None = None,
     fecha_referencia: datetime | str | None = None,
-    evaluacion_riesgo: dict[str, dict[str, Any]] | None = None,
+    motor_riesgo: MotorRiesgo | None = None,
     frecuencia_evolucion: str = "ME",
 ) -> dict[str, Any]:
     """Genera y exporta KPIs, CSV analítico, libro Excel multi-hoja y los 5 gráficos PNG.
@@ -532,7 +540,7 @@ def generar_paquete_reportes(
         cartera: Instancia válida de ``Cartera``.
         carpeta_salida: Carpeta destino (por defecto ``reports/`` en la raíz del proyecto).
         fecha_referencia: Fecha de corte opcional para el cálculo de mora.
-        evaluacion_riesgo: Mapa opcional proveniente del Bloque 5 (``MotorRiesgo``).
+        motor_riesgo: Instancia opcional de ``MotorRiesgo`` (Bloque 5).
         frecuencia_evolucion: Periodicidad del gráfico temporal (``'ME'`` mensual o ``'W'`` semanal).
 
     Returns:
@@ -546,7 +554,7 @@ def generar_paquete_reportes(
     df_clientes = construir_dataframe_clientes(
         cartera,
         fecha_referencia=fecha_referencia,
-        evaluacion_riesgo=evaluacion_riesgo,
+        motor_riesgo=motor_riesgo,
     )
     df_movimientos = construir_dataframe_movimientos(cartera)
     indicadores = calcular_indicadores_cartera(

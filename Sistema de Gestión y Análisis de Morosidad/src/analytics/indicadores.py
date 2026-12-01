@@ -14,7 +14,9 @@ import numpy as np
 import pandas as pd
 
 from src.models.cartera import Cartera
+from src.models.cliente import ESTADO_ARCHIVADO
 from src.models.movimiento import TIPO_ABONO, TIPO_CARGO
+from src.services.motor_riesgo import SEMAFORO_AMARILLO, SEMAFORO_ROJO
 from src.analytics.transformacion import (
     construir_dataframe_clientes,
     construir_dataframe_movimientos,
@@ -59,28 +61,43 @@ def calcular_indicadores_cartera(
     )
 
     if df_clientes.empty:
-        conteo_riesgo: dict[str, int] = {}
+        conteo_semaforo: dict[str, int] = {}
         conteo_estado: dict[str, int] = {}
         deudores = df_clientes
+        clientes_en_riesgo = df_clientes
         clientes_criticos = df_clientes
     else:
-        conteo_riesgo = {
-            str(k): int(v) for k, v in df_clientes["nivel_riesgo"].value_counts().items()
+        operativos = df_clientes[df_clientes["estado"] != ESTADO_ARCHIVADO]
+        conteo_semaforo = {
+            str(k): int(v) for k, v in df_clientes["semaforo"].value_counts().items()
         }
         conteo_estado = {
             str(k): int(v) for k, v in df_clientes["estado"].value_counts().items()
         }
-        deudores = df_clientes[df_clientes["saldo_usd"] > 0.0]
-        clientes_criticos = df_clientes[
-            (df_clientes["nivel_riesgo"] == "Rojo")
-            | (df_clientes["en_mora_tiempo"])
-            | (df_clientes["excede_limite"])
+        deudores = operativos[operativos["saldo_usd"] > 0.0]
+        clientes_en_riesgo = operativos[
+            operativos["semaforo"].isin([SEMAFORO_ROJO, SEMAFORO_AMARILLO])
         ]
+        clientes_criticos = operativos[operativos["semaforo"] == SEMAFORO_ROJO]
 
-    # Cartera en riesgo / vencida
-    cartera_riesgo_usd = round(float(clientes_criticos["saldo_usd"].sum()), 2) if not clientes_criticos.empty else 0.0
+    # Cartera en riesgo (Rojo + Amarillo, alineado con MotorRiesgo) y crítica (solo Rojo)
+    cartera_riesgo_usd = (
+        round(float(clientes_en_riesgo["saldo_usd"].sum()), 2)
+        if not clientes_en_riesgo.empty
+        else 0.0
+    )
     cartera_riesgo_pct = (
         round((cartera_riesgo_usd / deuda_total_usd) * 100.0, 2)
+        if deuda_total_usd > 0
+        else 0.0
+    )
+    cartera_critica_rojo_usd = (
+        round(float(clientes_criticos["saldo_usd"].sum()), 2)
+        if not clientes_criticos.empty
+        else 0.0
+    )
+    cartera_critica_rojo_pct = (
+        round((cartera_critica_rojo_usd / deuda_total_usd) * 100.0, 2)
         if deuda_total_usd > 0
         else 0.0
     )
@@ -140,9 +157,10 @@ def calcular_indicadores_cartera(
         "umbral_dias_sin_abono": int(config.umbral_dias_sin_abono),
         "total_clientes": total_clientes,
         "clientes_con_deuda": int(len(deudores)),
+        "clientes_en_riesgo": int(len(clientes_en_riesgo)),
         "clientes_criticos": int(len(clientes_criticos)),
         "conteo_por_estado": conteo_estado,
-        "conteo_por_nivel_riesgo": conteo_riesgo,
+        "conteo_por_semaforo": conteo_semaforo,
         "deuda_total_usd": deuda_total_usd,
         "deuda_total_bs": deuda_total_bs,
         "total_cargos_usd": total_cargos_usd,
@@ -150,6 +168,8 @@ def calcular_indicadores_cartera(
         "tasa_recuperacion_pct": tasa_recuperacion_pct,
         "cartera_en_riesgo_usd": cartera_riesgo_usd,
         "cartera_en_riesgo_pct": cartera_riesgo_pct,
+        "cartera_critica_rojo_usd": cartera_critica_rojo_usd,
+        "cartera_critica_rojo_pct": cartera_critica_rojo_pct,
         "concentracion_top5_pct": concentracion_top5_pct,
         "estadisticas_deuda_usd": {
             "promedio": promedio_deuda,
@@ -183,16 +203,18 @@ def resumen_top_morosos(
     Args:
         df_clientes: DataFrame enriquecido de clientes.
         top_n: Cantidad máxima de clientes a devolver.
-        ordenar_por: Columna principal de ranking (``'saldo_usd'``, ``'dias_sin_abono'``
-            o ``'score_riesgo'``).
+        ordenar_por: Columna principal de ranking (``'saldo_usd'``, ``'dias_sin_abono'``,
+            ``'dias_deuda'`` o ``'indice_riesgo'``).
     """
     if df_clientes.empty:
         return df_clientes.copy()
 
-    columnas_validas = {"saldo_usd", "dias_sin_abono", "score_riesgo"}
+    columnas_validas = {"saldo_usd", "dias_sin_abono", "dias_deuda", "indice_riesgo"}
     criterio = ordenar_por if ordenar_por in columnas_validas else "saldo_usd"
 
-    deudores = df_clientes[df_clientes["saldo_usd"] > 0.0].copy()
+    deudores = df_clientes[
+        (df_clientes["saldo_usd"] > 0.0) & (df_clientes["estado"] != ESTADO_ARCHIVADO)
+    ].copy()
     if deudores.empty:
         return deudores
 
@@ -291,14 +313,17 @@ def exportar_reporte_excel(
         ("Umbral días sin abono", indicadores.get("umbral_dias_sin_abono", 0)),
         ("Total clientes", indicadores.get("total_clientes", 0)),
         ("Clientes con deuda", indicadores.get("clientes_con_deuda", 0)),
-        ("Clientes críticos", indicadores.get("clientes_criticos", 0)),
+        ("Clientes en riesgo (Rojo+Amarillo)", indicadores.get("clientes_en_riesgo", 0)),
+        ("Clientes críticos (solo Rojo)", indicadores.get("clientes_criticos", 0)),
         ("Deuda total activa (USD)", indicadores.get("deuda_total_usd", 0.0)),
         ("Deuda total activa (Bs)", indicadores.get("deuda_total_bs", 0.0)),
         ("Total fiado histórico (USD)", indicadores.get("total_cargos_usd", 0.0)),
         ("Total cobrado histórico (USD)", indicadores.get("total_abonos_usd", 0.0)),
         ("Tasa de recuperación (%)", indicadores.get("tasa_recuperacion_pct", 0.0)),
-        ("Cartera en riesgo (USD)", indicadores.get("cartera_en_riesgo_usd", 0.0)),
-        ("Cartera en riesgo (%)", indicadores.get("cartera_en_riesgo_pct", 0.0)),
+        ("Cartera en riesgo Rojo+Amarillo (USD)", indicadores.get("cartera_en_riesgo_usd", 0.0)),
+        ("Cartera en riesgo Rojo+Amarillo (%)", indicadores.get("cartera_en_riesgo_pct", 0.0)),
+        ("Cartera crítica solo Rojo (USD)", indicadores.get("cartera_critica_rojo_usd", 0.0)),
+        ("Cartera crítica solo Rojo (%)", indicadores.get("cartera_critica_rojo_pct", 0.0)),
         ("Concentración Top 5 (%)", indicadores.get("concentracion_top5_pct", 0.0)),
         ("Deuda promedio (USD)", est.get("promedio", 0.0)),
         ("Deuda mediana (USD)", est.get("mediana", 0.0)),

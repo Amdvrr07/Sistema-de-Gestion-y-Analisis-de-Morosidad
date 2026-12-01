@@ -28,6 +28,13 @@ from src.analytics import (
 from src.analytics.transformacion import COLUMNAS_CLIENTES, COLUMNAS_MOVIMIENTOS
 from src.config.parametros import ConfiguracionGlobal
 from src.models.cartera import Cartera
+from src.services.motor_riesgo import (
+    SEMAFORO_AMARILLO,
+    SEMAFORO_ROJO,
+    SEMAFORO_SIN_DEUDA,
+    SEMAFORO_VERDE,
+    MotorRiesgo,
+)
 from src.write_load import leer_datos
 
 
@@ -68,44 +75,50 @@ class TestBloque6Analitica(unittest.TestCase):
         cartera.registrar_cliente("V-11111111", "Pedro Solvente", "0414-1111111")
         cartera.registrar_cliente("V-22222222", "Luisa Al Dia", "0412-2222222")
         cartera.registrar_cliente("V-33333333", "Marcos Moroso", "0424-3333333")
+        cartera.registrar_cliente("V-44444444", "Elena Alerta Amarilla", "0416-4444444")
+        cartera.registrar_cliente("V-55555555", "Jose Archivado", "0426-5555555")
 
-        # Pedro compra y paga todo
+        # Pedro compra y paga todo -> Sin Deuda
         cartera.registrar_cargo("V-11111111", 5000.0, tasa_bcv=50.0, fecha="2026-10-01")
         cartera.registrar_abono("V-11111111", 5000.0, tasa_bcv=50.0, fecha="2026-10-05")
 
-        # Luisa debe $30 desde hace 3 días (Verde)
+        # Luisa debe $30 desde hace 3 días -> Verde
         cartera.registrar_cargo("V-22222222", 3000.0, tasa_bcv=100.0, fecha="2026-11-28")
 
-        # Marcos debe $90 desde hace 35 días (Rojo por antigüedad)
+        # Marcos debe $90 desde hace 35 días -> Rojo por antigüedad
         cartera.registrar_cargo("V-33333333", 4500.0, tasa_bcv=50.0, fecha="2026-10-27")
 
+        # Elena debe $75 (75% del cupo) desde hace 5 días -> Amarillo
+        cartera.registrar_cargo("V-44444444", 7500.0, tasa_bcv=100.0, fecha="2026-11-26")
+
+        # Jose Archivado tras pagar todo -> Archivado
+        cartera.archivar_cliente("V-55555555")
+
         ref = datetime(2026, 12, 1)
-        df_cli = construir_dataframe_clientes(cartera, fecha_referencia=ref)
+        motor = MotorRiesgo(cartera)
+        df_cli = construir_dataframe_clientes(cartera, fecha_referencia=ref, motor_riesgo=motor)
         df_mov = construir_dataframe_movimientos(cartera)
 
-        niveles = dict(zip(df_cli["cedula"], df_cli["nivel_riesgo"]))
-        self.assertEqual(niveles["V-11111111"], "Solvente")
-        self.assertEqual(niveles["V-22222222"], "Verde")
-        self.assertEqual(niveles["V-33333333"], "Rojo")
+        semaforos = dict(zip(df_cli["cedula"], df_cli["semaforo"]))
+        self.assertEqual(semaforos["V-11111111"], SEMAFORO_SIN_DEUDA)
+        self.assertEqual(semaforos["V-22222222"], SEMAFORO_VERDE)
+        self.assertEqual(semaforos["V-33333333"], SEMAFORO_ROJO)
+        self.assertEqual(semaforos["V-44444444"], SEMAFORO_AMARILLO)
+        self.assertEqual(semaforos["V-55555555"], "Archivado")
 
-        # Verifica sobreescritura cuando se inyecta resultado del Bloque 5
-        df_con_b5 = construir_dataframe_clientes(
-            cartera,
-            fecha_referencia=ref,
-            evaluacion_riesgo={"V-22222222": {"score_riesgo": 42.5, "nivel_riesgo": "Amarillo"}},
-        )
-        fila_luisa = df_con_b5[df_con_b5["cedula"] == "V-22222222"].iloc[0]
-        self.assertEqual(fila_luisa["nivel_riesgo"], "Amarillo")
-        self.assertAlmostEqual(fila_luisa["score_riesgo"], 42.5)
-
-        # Verifica KPIs y rankings
+        # Verifica KPIs unificados con Bloque 5: Rojo+Amarillo en cartera_en_riesgo y Rojo en critica
         kpis = calcular_indicadores_cartera(cartera, df_cli, df_mov, fecha_referencia=ref)
-        self.assertAlmostEqual(kpis["deuda_total_usd"], 120.0)
-        self.assertEqual(kpis["clientes_con_deuda"], 2)
+        panel_b5 = motor.resumen_panel_alertas(fecha_referencia=ref)
+        self.assertAlmostEqual(kpis["deuda_total_usd"], 195.0)
+        self.assertAlmostEqual(kpis["cartera_en_riesgo_usd"], 165.0)
+        self.assertAlmostEqual(kpis["cartera_en_riesgo_usd"], panel_b5["deuda_en_riesgo_usd"])
+        self.assertAlmostEqual(kpis["cartera_critica_rojo_usd"], 90.0)
+        self.assertEqual(kpis["clientes_con_deuda"], 3)
+        self.assertEqual(kpis["clientes_en_riesgo"], 2)
         self.assertEqual(kpis["clientes_criticos"], 1)
         self.assertGreater(kpis["impacto_cambiario"]["capital_protegido_bs"], 0.0)
 
-        top = resumen_top_morosos(df_cli, top_n=2, ordenar_por="saldo_usd")
+        top = resumen_top_morosos(df_cli, top_n=2, ordenar_por="dias_deuda")
         self.assertEqual(top.iloc[0]["cedula"], "V-33333333")
 
         evol = resumen_evolucion_temporal(df_mov, frecuencia="ME")
