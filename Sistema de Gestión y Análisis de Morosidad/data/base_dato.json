@@ -1,933 +1,765 @@
 {
     "configuracion": {
-        "nombre_comercio": "Mi Microcomercio",
-        "tasa_bcv": 123.0,
-        "fecha_actualizacion": "2026-11-29T20:08:21.521567",
+        "nombre_comercio": "FiaoSmart",
+        "tasa_bcv": 932.09,
+        "fecha_actualizacion": "2026-12-02T00:28:00",
         "limite_credito_usd": 100.0,
         "umbral_dias_sin_abono": 15
     },
     "clientes": {
-        "V-18452310": {
-            "cedula": "V-18452310",
-            "nombre": "Carlos Mendoza",
-            "telefono": "0414-8234512",
+        "V-18500104": {
+            "cedula": "V-18500104",
+            "nombre": "Valentina Rojas",
+            "telefono": "0414-2310941",
+            "estado": "Al Día",
+            "fecha_registro": "2026-05-04T09:15:00",
+            "fecha_inicio_deuda": null,
+            "movimientos": []
+        },
+        "V-18544218": {
+            "cedula": "V-18544218",
+            "nombre": "José Alejandro Pérez",
+            "telefono": "0424-8821304",
             "estado": "Activo",
-            "fecha_registro": "2026-09-10T00:00:00",
-            "fecha_inicio_deuda": "2026-09-10T00:00:00",
+            "fecha_registro": "2026-05-08T10:05:00",
+            "fecha_inicio_deuda": "2026-05-12T14:20:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-001",
-                    "fecha": "2026-09-10T09:30:00",
+                    "id_movimiento": "a1b2c3d4e501",
+                    "fecha": "2026-05-12T14:20:00",
                     "tipo": "cargo",
-                    "monto_bs": 11375.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 250.0,
-                    "descripcion": "Consumo inicial a crédito"
+                    "monto_bs": 9250.0,
+                    "tasa_bcv": 500.0,
+                    "monto_usd": 18.5,
+                    "descripcion": "Compra víveres al fiado"
                 },
                 {
-                    "id_movimiento": "MOV-002",
-                    "fecha": "2026-09-25T14:15:00",
+                    "id_movimiento": "a1b2c3d4e502",
+                    "fecha": "2026-05-21T16:40:00",
                     "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Abono parcial vía Pago Móvil"
+                    "monto_bs": 3665.75,
+                    "tasa_bcv": 523.68,
+                    "monto_usd": 7.0,
+                    "descripcion": "Pago Móvil"
+                }
+            ]
+        },
+        "V-18588912": {
+            "cedula": "V-18588912",
+            "nombre": "Mariana Castellanos",
+            "telefono": "0412-5590182",
+            "estado": "Activo",
+            "fecha_registro": "2026-05-14T11:30:00",
+            "fecha_inicio_deuda": "2026-05-25T09:50:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "b2c3d4e5f603",
+                    "fecha": "2026-05-25T09:50:00",
+                    "tipo": "cargo",
+                    "monto_bs": 16976.15,
+                    "tasa_bcv": 530.5,
+                    "monto_usd": 32.0,
+                    "descripcion": "Harina, arroz y aceite"
                 },
                 {
-                    "id_movimiento": "MOV-003",
-                    "fecha": "2026-10-15T11:00:00",
+                    "id_movimiento": "b2c3d4e5f604",
+                    "fecha": "2026-06-15T15:10:00",
+                    "tipo": "cargo",
+                    "monto_bs": 10350.0,
+                    "tasa_bcv": 575.0,
+                    "monto_usd": 18.0,
+                    "descripcion": "Proteína y vegetales"
+                }
+            ]
+        },
+        "V-18632709": {
+            "cedula": "V-18632709",
+            "nombre": "Luis Miguel Brito",
+            "telefono": "0416-7741290",
+            "estado": "En Mora",
+            "fecha_registro": "2026-05-19T08:45:00",
+            "fecha_inicio_deuda": "2026-06-05T11:20:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "c3d4e5f6a705",
+                    "fecha": "2026-06-05T11:20:00",
+                    "tipo": "cargo",
+                    "monto_bs": 24400.0,
+                    "tasa_bcv": 550.0,
+                    "monto_usd": 44.36,
+                    "descripcion": "Compra semanal de despensa"
+                },
+                {
+                    "id_movimiento": "c3d4e5f6a706",
+                    "fecha": "2026-06-22T17:05:00",
+                    "tipo": "cargo",
+                    "monto_bs": 21175.0,
+                    "tasa_bcv": 595.0,
+                    "monto_usd": 35.59,
+                    "descripcion": "Insumos del hogar"
+                },
+                {
+                    "id_movimiento": "c3d4e5f6a707",
+                    "fecha": "2026-07-10T10:15:00",
                     "tipo": "abono",
-                    "monto_bs": 2275.0,
-                    "tasa_bcv": 45.5,
+                    "monto_bs": 9525.0,
+                    "tasa_bcv": 635.0,
+                    "monto_usd": 15.0,
+                    "descripcion": "Abono en efectivo"
+                }
+            ]
+        },
+        "V-18676541": {
+            "cedula": "V-18676541",
+            "nombre": "Daniela Salazar",
+            "telefono": "0426-3098412",
+            "estado": "Activo",
+            "fecha_registro": "2026-06-02T13:00:00",
+            "fecha_inicio_deuda": "2026-06-12T12:40:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "d4e5f6a7b808",
+                    "fecha": "2026-06-12T12:40:00",
+                    "tipo": "cargo",
+                    "monto_bs": 12760.0,
+                    "tasa_bcv": 580.0,
+                    "monto_usd": 22.0,
+                    "descripcion": "Compra víveres al fiado"
+                },
+                {
+                    "id_movimiento": "d4e5f6a7b809",
+                    "fecha": "2026-07-04T09:30:00",
+                    "tipo": "abono",
+                    "monto_bs": 6200.0,
+                    "tasa_bcv": 620.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Pago Móvil"
+                }
+            ]
+        },
+        "V-18720315": {
+            "cedula": "V-18720315",
+            "nombre": "Carlos Eduardo Rivas",
+            "telefono": "0414-6120934",
+            "estado": "Al Día",
+            "fecha_registro": "2026-06-09T10:20:00",
+            "fecha_inicio_deuda": null,
+            "movimientos": []
+        },
+        "V-18764188": {
+            "cedula": "V-18764188",
+            "nombre": "Andrea Carolina Gil",
+            "telefono": "0424-9045123",
+            "estado": "Activo",
+            "fecha_registro": "2026-06-18T14:15:00",
+            "fecha_inicio_deuda": "2026-06-28T16:10:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "e5f6a7b8c910",
+                    "fecha": "2026-06-28T16:10:00",
+                    "tipo": "cargo",
+                    "monto_bs": 18000.0,
+                    "tasa_bcv": 600.0,
+                    "monto_usd": 30.0,
+                    "descripcion": "Harina, arroz y aceite"
+                },
+                {
+                    "id_movimiento": "e5f6a7b8c911",
+                    "fecha": "2026-07-18T11:45:00",
+                    "tipo": "cargo",
+                    "monto_bs": 16125.0,
+                    "tasa_bcv": 645.0,
+                    "monto_usd": 25.0,
+                    "descripcion": "Proteína y vegetales"
+                }
+            ]
+        },
+        "V-18807952": {
+            "cedula": "V-18807952",
+            "nombre": "Jesús Alberto León",
+            "telefono": "0412-3890451",
+            "estado": "En Mora",
+            "fecha_registro": "2026-06-25T09:05:00",
+            "fecha_inicio_deuda": "2026-07-08T13:25:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "f6a7b8c9d012",
+                    "fecha": "2026-07-08T13:25:00",
+                    "tipo": "cargo",
+                    "monto_bs": 31500.0,
+                    "tasa_bcv": 630.0,
                     "monto_usd": 50.0,
-                    "descripcion": "Segundo abono parcial"
+                    "descripcion": "Compra semanal de despensa"
+                },
+                {
+                    "id_movimiento": "f6a7b8c9d013",
+                    "fecha": "2026-08-03T15:50:00",
+                    "tipo": "cargo",
+                    "monto_bs": 23450.0,
+                    "tasa_bcv": 670.0,
+                    "monto_usd": 35.0,
+                    "descripcion": "Insumos del hogar"
+                },
+                {
+                    "id_movimiento": "f6a7b8c9d014",
+                    "fecha": "2026-08-20T12:10:00",
+                    "tipo": "abono",
+                    "monto_bs": 7000.0,
+                    "tasa_bcv": 700.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Transferencia bancaria"
                 }
             ]
         },
-        "V-22671890": {
-            "cedula": "V-22671890",
-            "nombre": "María Fernanda Gómez",
-            "telefono": "0424-8912340",
-            "estado": "Solvente",
-            "fecha_registro": "2026-09-12T00:00:00",
+        "V-18851763": {
+            "cedula": "V-18851763",
+            "nombre": "Camila Andrea Torres",
+            "telefono": "0416-4412098",
+            "estado": "Activo",
+            "fecha_registro": "2026-07-03T11:10:00",
+            "fecha_inicio_deuda": "2026-07-15T10:30:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "1a2b3c4d5e15",
+                    "fecha": "2026-07-15T10:30:00",
+                    "tipo": "cargo",
+                    "monto_bs": 16125.0,
+                    "tasa_bcv": 645.0,
+                    "monto_usd": 25.0,
+                    "descripcion": "Compra víveres al fiado"
+                },
+                {
+                    "id_movimiento": "1a2b3c4d5e16",
+                    "fecha": "2026-08-12T16:00:00",
+                    "tipo": "cargo",
+                    "monto_bs": 13600.0,
+                    "tasa_bcv": 680.0,
+                    "monto_usd": 20.0,
+                    "descripcion": "Harina, arroz y aceite"
+                }
+            ]
+        },
+        "V-18895529": {
+            "cedula": "V-18895529",
+            "nombre": "Diego Armando Silva",
+            "telefono": "0426-7182930",
+            "estado": "Al Día",
+            "fecha_registro": "2026-07-11T15:40:00",
             "fecha_inicio_deuda": null,
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-004",
-                    "fecha": "2026-09-12T10:00:00",
-                    "tipo": "cargo",
-                    "monto_bs": 5482.75,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 120.5,
-                    "descripcion": "Compra de mercancía"
-                },
-                {
-                    "id_movimiento": "MOV-005",
-                    "fecha": "2026-09-30T16:20:00",
-                    "tipo": "abono",
-                    "monto_bs": 5482.75,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 120.5,
-                    "descripcion": "Cancelación total de deuda"
-                }
-            ]
+            "movimientos": []
         },
-        "V-14902114": {
-            "cedula": "V-14902114",
-            "nombre": "José Gregorio Rojas",
-            "telefono": "0412-3459871",
+        "V-18939374": {
+            "cedula": "V-18939374",
+            "nombre": "Sofía Isabel Mendoza",
+            "telefono": "0414-9012387",
             "estado": "Activo",
-            "fecha_registro": "2026-08-18T00:00:00",
-            "fecha_inicio_deuda": "2026-08-18T00:00:00",
+            "fecha_registro": "2026-07-20T09:20:00",
+            "fecha_inicio_deuda": "2026-07-29T14:05:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-006",
-                    "fecha": "2026-08-18T08:45:00",
+                    "id_movimiento": "2b3c4d5e6f17",
+                    "fecha": "2026-07-29T14:05:00",
                     "tipo": "cargo",
-                    "monto_bs": 21840.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 480.0,
-                    "descripcion": "Pedido mayorista"
+                    "monto_bs": 26400.0,
+                    "tasa_bcv": 660.0,
+                    "monto_usd": 40.0,
+                    "descripcion": "Proteína y vegetales"
                 },
                 {
-                    "id_movimiento": "MOV-007",
-                    "fecha": "2026-09-02T12:10:00",
+                    "id_movimiento": "2b3c4d5e6f18",
+                    "fecha": "2026-08-25T11:15:00",
                     "tipo": "abono",
-                    "monto_bs": 6825.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 150.0,
-                    "descripcion": "Primer abono"
-                },
-                {
-                    "id_movimiento": "MOV-008",
-                    "fecha": "2026-09-20T15:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 6825.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 150.0,
-                    "descripcion": "Segundo abono"
-                },
-                {
-                    "id_movimiento": "MOV-009",
-                    "fecha": "2026-10-10T10:05:00",
-                    "tipo": "abono",
-                    "monto_bs": 3640.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 80.0,
-                    "descripcion": "Tercer abono"
+                    "monto_bs": 10725.0,
+                    "tasa_bcv": 715.0,
+                    "monto_usd": 15.0,
+                    "descripcion": "Pago Móvil"
                 }
             ]
         },
-        "V-26783412": {
-            "cedula": "V-26783412",
-            "nombre": "Ana Valentina Pérez",
-            "telefono": "0416-7123498",
+        "V-18983190": {
+            "cedula": "V-18983190",
+            "nombre": "Andrés Felipe Vera",
+            "telefono": "0424-2109876",
+            "estado": "En Mora",
+            "fecha_registro": "2026-07-27T12:50:00",
+            "fecha_inicio_deuda": "2026-08-06T09:40:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "3c4d5e6f7a19",
+                    "fecha": "2026-08-06T09:40:00",
+                    "tipo": "cargo",
+                    "monto_bs": 40500.0,
+                    "tasa_bcv": 675.0,
+                    "monto_usd": 60.0,
+                    "descripcion": "Compra semanal de despensa"
+                },
+                {
+                    "id_movimiento": "3c4d5e6f7a20",
+                    "fecha": "2026-09-02T16:30:00",
+                    "tipo": "cargo",
+                    "monto_bs": 25200.0,
+                    "tasa_bcv": 720.0,
+                    "monto_usd": 35.0,
+                    "descripcion": "Insumos del hogar"
+                }
+            ]
+        },
+        "V-19026945": {
+            "cedula": "V-19026945",
+            "nombre": "Gabriela Alejandra Díaz",
+            "telefono": "0412-8453219",
             "estado": "Activo",
-            "fecha_registro": "2026-11-05T00:00:00",
-            "fecha_inicio_deuda": "2026-11-05T00:00:00",
+            "fecha_registro": "2026-08-04T10:10:00",
+            "fecha_inicio_deuda": "2026-08-14T15:20:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-010",
-                    "fecha": "2026-11-05T17:00:00",
+                    "id_movimiento": "4d5e6f7a8b21",
+                    "fecha": "2026-08-14T15:20:00",
                     "tipo": "cargo",
-                    "monto_bs": 3412.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 75.0,
-                    "descripcion": "Consumo a crédito"
+                    "monto_bs": 20560.0,
+                    "tasa_bcv": 685.33,
+                    "monto_usd": 30.0,
+                    "descripcion": "Compra víveres al fiado"
+                },
+                {
+                    "id_movimiento": "4d5e6f7a8b22",
+                    "fecha": "2026-09-10T11:00:00",
+                    "tipo": "abono",
+                    "monto_bs": 7400.0,
+                    "tasa_bcv": 740.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Abono parcial a cuenta"
                 }
             ]
         },
-        "V-16234876": {
-            "cedula": "V-16234876",
-            "nombre": "Luis Alberto Salazar",
-            "telefono": "0414-5678901",
-            "estado": "Activo",
-            "fecha_registro": "2026-09-22T00:00:00",
-            "fecha_inicio_deuda": "2026-09-22T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-011",
-                    "fecha": "2026-09-22T11:20:00",
-                    "tipo": "cargo",
-                    "monto_bs": 14116.38,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 310.25,
-                    "descripcion": "Factura pendiente"
-                },
-                {
-                    "id_movimiento": "MOV-012",
-                    "fecha": "2026-10-05T09:40:00",
-                    "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Abono transferencia"
-                },
-                {
-                    "id_movimiento": "MOV-013",
-                    "fecha": "2026-11-01T14:50:00",
-                    "tipo": "abono",
-                    "monto_bs": 5016.38,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 110.25,
-                    "descripcion": "Abono efectivo"
-                }
-            ]
-        },
-        "V-24890123": {
-            "cedula": "V-24890123",
-            "nombre": "Gabriela Alejandra Torres",
-            "telefono": "0424-1122334",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-14T00:00:00",
-            "fecha_inicio_deuda": "2026-10-14T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-014",
-                    "fecha": "2026-10-14T13:15:00",
-                    "tipo": "cargo",
-                    "monto_bs": 4322.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 95.0,
-                    "descripcion": "Compra a crédito"
-                },
-                {
-                    "id_movimiento": "MOV-015",
-                    "fecha": "2026-10-28T16:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 2047.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 45.0,
-                    "descripcion": "Abono Pago Móvil"
-                }
-            ]
-        },
-        "V-12876543": {
-            "cedula": "V-12876543",
-            "nombre": "Ricardo Antonio Vargas",
-            "telefono": "0426-9988776",
-            "estado": "Solvente",
-            "fecha_registro": "2026-08-05T00:00:00",
+        "V-19070782": {
+            "cedula": "V-19070782",
+            "nombre": "Miguel Ángel Morales",
+            "telefono": "0416-5908123",
+            "estado": "Al Día",
+            "fecha_registro": "2026-08-11T08:30:00",
             "fecha_inicio_deuda": null,
+            "movimientos": []
+        },
+        "V-19114567": {
+            "cedula": "V-19114567",
+            "nombre": "Isabella Sofía Herrera",
+            "telefono": "0426-6349012",
+            "estado": "Activo",
+            "fecha_registro": "2026-08-19T13:45:00",
+            "fecha_inicio_deuda": "2026-08-28T10:55:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-016",
-                    "fecha": "2026-08-05T10:30:00",
+                    "id_movimiento": "5e6f7a8b9c23",
+                    "fecha": "2026-08-28T10:55:00",
+                    "tipo": "cargo",
+                    "monto_bs": 25200.0,
+                    "tasa_bcv": 720.0,
+                    "monto_usd": 35.0,
+                    "descripcion": "Harina, arroz y aceite"
+                },
+                {
+                    "id_movimiento": "5e6f7a8b9c24",
+                    "fecha": "2026-09-18T14:25:00",
+                    "tipo": "cargo",
+                    "monto_bs": 18750.0,
+                    "tasa_bcv": 750.0,
+                    "monto_usd": 25.0,
+                    "descripcion": "Proteína y vegetales"
+                }
+            ]
+        },
+        "V-19158311": {
+            "cedula": "V-19158311",
+            "nombre": "Sebastián José Castro",
+            "telefono": "0414-3198745",
+            "estado": "En Mora",
+            "fecha_registro": "2026-08-26T16:10:00",
+            "fecha_inicio_deuda": "2026-09-05T09:15:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "6f7a8b9c0d25",
+                    "fecha": "2026-09-05T09:15:00",
+                    "tipo": "cargo",
+                    "monto_bs": 36250.0,
+                    "tasa_bcv": 725.0,
+                    "monto_usd": 50.0,
+                    "descripcion": "Compra semanal de despensa"
+                },
+                {
+                    "id_movimiento": "6f7a8b9c0d26",
+                    "fecha": "2026-09-29T17:40:00",
+                    "tipo": "cargo",
+                    "monto_bs": 23400.0,
+                    "tasa_bcv": 780.0,
+                    "monto_usd": 30.0,
+                    "descripcion": "Insumos del hogar"
+                },
+                {
+                    "id_movimiento": "6f7a8b9c0d27",
+                    "fecha": "2026-10-14T12:05:00",
+                    "tipo": "abono",
+                    "monto_bs": 8200.0,
+                    "tasa_bcv": 820.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Pago Móvil"
+                }
+            ]
+        },
+        "V-19202196": {
+            "cedula": "V-19202196",
+            "nombre": "Lucía Fernanda Gómez",
+            "telefono": "0424-7650918",
+            "estado": "Activo",
+            "fecha_registro": "2026-09-03T11:25:00",
+            "fecha_inicio_deuda": "2026-09-14T15:50:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "7a8b9c0d1e28",
+                    "fecha": "2026-09-14T15:50:00",
+                    "tipo": "cargo",
+                    "monto_bs": 29600.0,
+                    "tasa_bcv": 740.0,
+                    "monto_usd": 40.0,
+                    "descripcion": "Compra víveres al fiado"
+                },
+                {
+                    "id_movimiento": "7a8b9c0d1e29",
+                    "fecha": "2026-10-08T10:30:00",
+                    "tipo": "abono",
+                    "monto_bs": 12150.0,
+                    "tasa_bcv": 810.0,
+                    "monto_usd": 15.0,
+                    "descripcion": "Transferencia bancaria"
+                }
+            ]
+        },
+        "V-19245940": {
+            "cedula": "V-19245940",
+            "nombre": "Samuel David Núñez",
+            "telefono": "0412-9087321",
+            "estado": "Al Día",
+            "fecha_registro": "2026-09-11T09:50:00",
+            "fecha_inicio_deuda": null,
+            "movimientos": []
+        },
+        "V-19289755": {
+            "cedula": "V-19289755",
+            "nombre": "Paula Andrea Ramírez",
+            "telefono": "0416-1298456",
+            "estado": "Activo",
+            "fecha_registro": "2026-09-19T14:35:00",
+            "fecha_inicio_deuda": "2026-09-27T11:10:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "8b9c0d1e2f30",
+                    "fecha": "2026-09-27T11:10:00",
+                    "tipo": "cargo",
+                    "monto_bs": 27020.0,
+                    "tasa_bcv": 772.0,
+                    "monto_usd": 35.0,
+                    "descripcion": "Harina, arroz y aceite"
+                },
+                {
+                    "id_movimiento": "8b9c0d1e2f31",
+                    "fecha": "2026-10-21T16:20:00",
+                    "tipo": "cargo",
+                    "monto_bs": 21250.0,
+                    "tasa_bcv": 850.0,
+                    "monto_usd": 25.0,
+                    "descripcion": "Proteína y vegetales"
+                }
+            ]
+        },
+        "V-19333519": {
+            "cedula": "V-19333519",
+            "nombre": "David Alejandro Ortiz",
+            "telefono": "0426-5432198",
+            "estado": "En Mora",
+            "fecha_registro": "2026-09-26T10:05:00",
+            "fecha_inicio_deuda": "2026-10-05T13:45:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "9c0d1e2f3a32",
+                    "fecha": "2026-10-05T13:45:00",
+                    "tipo": "cargo",
+                    "monto_bs": 40000.0,
+                    "tasa_bcv": 800.0,
+                    "monto_usd": 50.0,
+                    "descripcion": "Compra semanal de despensa"
+                },
+                {
+                    "id_movimiento": "9c0d1e2f3a33",
+                    "fecha": "2026-10-28T15:00:00",
+                    "tipo": "cargo",
+                    "monto_bs": 30800.0,
+                    "tasa_bcv": 880.0,
+                    "monto_usd": 35.0,
+                    "descripcion": "Insumos del hogar"
+                },
+                {
+                    "id_movimiento": "9c0d1e2f3a34",
+                    "fecha": "2026-11-10T09:40:00",
+                    "tipo": "abono",
+                    "monto_bs": 9000.0,
+                    "tasa_bcv": 900.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Abono en efectivo"
+                }
+            ]
+        },
+        "V-19377383": {
+            "cedula": "V-19377383",
+            "nombre": "Natalia Valentina Paredes",
+            "telefono": "0414-6789021",
+            "estado": "Activo",
+            "fecha_registro": "2026-10-03T12:15:00",
+            "fecha_inicio_deuda": "2026-10-12T10:25:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "0d1e2f3a4b35",
+                    "fecha": "2026-10-12T10:25:00",
+                    "tipo": "cargo",
+                    "monto_bs": 24600.0,
+                    "tasa_bcv": 820.0,
+                    "monto_usd": 30.0,
+                    "descripcion": "Compra víveres al fiado"
+                },
+                {
+                    "id_movimiento": "0d1e2f3a4b36",
+                    "fecha": "2026-11-04T14:50:00",
+                    "tipo": "abono",
+                    "monto_bs": 8900.0,
+                    "tasa_bcv": 890.0,
+                    "monto_usd": 10.0,
+                    "descripcion": "Pago Móvil"
+                }
+            ]
+        },
+        "V-19421127": {
+            "cedula": "V-19421127",
+            "nombre": "Jorge Luis Delgado",
+            "telefono": "0424-4321098",
+            "estado": "Al Día",
+            "fecha_registro": "2026-10-09T09:30:00",
+            "fecha_inicio_deuda": null,
+            "movimientos": []
+        },
+        "V-19464964": {
+            "cedula": "V-19464964",
+            "nombre": "Antonella María Suárez",
+            "telefono": "0412-7890134",
+            "estado": "Activo",
+            "fecha_registro": "2026-10-16T15:10:00",
+            "fecha_inicio_deuda": "2026-10-25T11:35:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "1e2f3a4b5c37",
+                    "fecha": "2026-10-25T11:35:00",
+                    "tipo": "cargo",
+                    "monto_bs": 37620.0,
+                    "tasa_bcv": 855.0,
+                    "monto_usd": 44.0,
+                    "descripcion": "Harina, arroz y aceite"
+                },
+                {
+                    "id_movimiento": "1e2f3a4b5c38",
+                    "fecha": "2026-11-14T16:15:00",
                     "tipo": "cargo",
                     "monto_bs": 27300.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 600.0,
-                    "descripcion": "Equipos varios"
-                },
-                {
-                    "id_movimiento": "MOV-017",
-                    "fecha": "2026-08-20T11:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Cuota 1"
-                },
-                {
-                    "id_movimiento": "MOV-018",
-                    "fecha": "2026-09-15T11:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Cuota 2"
-                },
-                {
-                    "id_movimiento": "MOV-019",
-                    "fecha": "2026-10-15T12:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Cuota 3 - Saldo cancelado"
+                    "tasa_bcv": 910.0,
+                    "monto_usd": 30.0,
+                    "descripcion": "Proteína y vegetales"
                 }
             ]
         },
-        "V-20543219": {
-            "cedula": "V-20543219",
-            "nombre": "Yulimar Del Valle Castro",
-            "telefono": "0412-6543210",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-01T00:00:00",
-            "fecha_inicio_deuda": "2026-10-01T00:00:00",
+        "V-19508719": {
+            "cedula": "V-19508719",
+            "nombre": "Alejandro José Méndez",
+            "telefono": "0416-8901245",
+            "estado": "En Mora",
+            "fecha_registro": "2026-10-22T08:50:00",
+            "fecha_inicio_deuda": "2026-10-30T14:00:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-020",
-                    "fecha": "2026-10-01T09:00:00",
+                    "id_movimiento": "2f3a4b5c6d39",
+                    "fecha": "2026-10-30T14:00:00",
                     "tipo": "cargo",
-                    "monto_bs": 6633.9,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 145.8,
-                    "descripcion": "Nota de entrega 104"
+                    "monto_bs": 48400.0,
+                    "tasa_bcv": 880.0,
+                    "monto_usd": 55.0,
+                    "descripcion": "Compra semanal de despensa"
                 },
                 {
-                    "id_movimiento": "MOV-021",
-                    "fecha": "2026-10-16T15:10:00",
-                    "tipo": "abono",
-                    "monto_bs": 2275.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 50.0,
-                    "descripcion": "Abono 1"
-                },
-                {
-                    "id_movimiento": "MOV-022",
-                    "fecha": "2026-11-02T16:40:00",
-                    "tipo": "abono",
-                    "monto_bs": 2083.9,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 45.8,
-                    "descripcion": "Abono 2"
-                }
-            ]
-        },
-        "V-15678902": {
-            "cedula": "V-15678902",
-            "nombre": "Pedro Pablo Morales",
-            "telefono": "0414-3344556",
-            "estado": "Activo",
-            "fecha_registro": "2026-11-12T00:00:00",
-            "fecha_inicio_deuda": "2026-11-12T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-023",
-                    "fecha": "2026-11-12T10:15:00",
+                    "id_movimiento": "2f3a4b5c6d40",
+                    "fecha": "2026-11-18T12:20:00",
                     "tipo": "cargo",
-                    "monto_bs": 9555.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 210.0,
-                    "descripcion": "Compra a crédito"
-                }
-            ]
-        },
-        "V-27345618": {
-            "cedula": "V-27345618",
-            "nombre": "Daniela Sofía Marcano",
-            "telefono": "0424-7788990",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-20T00:00:00",
-            "fecha_inicio_deuda": "2026-10-20T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-024",
-                    "fecha": "2026-10-20T14:25:00",
-                    "tipo": "cargo",
-                    "monto_bs": 4022.2,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 88.4,
-                    "descripcion": "Consumo a crédito"
-                },
-                {
-                    "id_movimiento": "MOV-025",
-                    "fecha": "2026-11-04T11:50:00",
-                    "tipo": "abono",
-                    "monto_bs": 1820.0,
-                    "tasa_bcv": 45.5,
+                    "monto_bs": 36600.0,
+                    "tasa_bcv": 915.0,
                     "monto_usd": 40.0,
-                    "descripcion": "Abono parcial"
+                    "descripcion": "Insumos del hogar"
                 }
             ]
         },
-        "V-11432987": {
-            "cedula": "V-11432987",
-            "nombre": "Héctor Manuel Subero",
-            "telefono": "0416-2233445",
+        "V-19552508": {
+            "cedula": "V-19552508",
+            "nombre": "Victoria Elena Guerrero",
+            "telefono": "0426-2987654",
             "estado": "Activo",
-            "fecha_registro": "2026-09-03T00:00:00",
-            "fecha_inicio_deuda": "2026-09-03T00:00:00",
+            "fecha_registro": "2026-10-29T11:40:00",
+            "fecha_inicio_deuda": "2026-11-06T10:15:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-026",
-                    "fecha": "2026-09-03T08:30:00",
+                    "id_movimiento": "3a4b5c6d7e41",
+                    "fecha": "2026-11-06T10:15:00",
                     "tipo": "cargo",
-                    "monto_bs": 23660.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 520.0,
-                    "descripcion": "Suministros"
+                    "monto_bs": 26850.0,
+                    "tasa_bcv": 895.0,
+                    "monto_usd": 30.0,
+                    "descripcion": "Compra víveres al fiado"
                 },
                 {
-                    "id_movimiento": "MOV-027",
-                    "fecha": "2026-09-18T13:00:00",
+                    "id_movimiento": "3a4b5c6d7e42",
+                    "fecha": "2026-11-20T15:30:00",
                     "tipo": "abono",
-                    "monto_bs": 11375.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 250.0,
-                    "descripcion": "Abono inicial"
-                },
-                {
-                    "id_movimiento": "MOV-028",
-                    "fecha": "2026-10-19T17:15:00",
-                    "tipo": "abono",
-                    "monto_bs": 5460.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 120.0,
-                    "descripcion": "Segundo abono"
+                    "monto_bs": 11468.75,
+                    "tasa_bcv": 917.5,
+                    "monto_usd": 12.5,
+                    "descripcion": "Transferencia bancaria"
                 }
             ]
         },
-        "V-23987654": {
-            "cedula": "V-23987654",
-            "nombre": "Mariana Carolina Brito",
-            "telefono": "0412-8877665",
-            "estado": "Solvente",
-            "fecha_registro": "2026-10-08T00:00:00",
+        "V-19596273": {
+            "cedula": "V-19596273",
+            "nombre": "Juan Pablo Castillo",
+            "telefono": "0414-5678901",
+            "estado": "Al Día",
+            "fecha_registro": "2026-11-03T14:05:00",
             "fecha_inicio_deuda": null,
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-029",
-                    "fecha": "2026-10-08T12:40:00",
-                    "tipo": "cargo",
-                    "monto_bs": 7507.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 165.0,
-                    "descripcion": "Pedido especial"
-                },
-                {
-                    "id_movimiento": "MOV-030",
-                    "fecha": "2026-10-25T10:10:00",
-                    "tipo": "abono",
-                    "monto_bs": 7507.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 165.0,
-                    "descripcion": "Pago total"
-                }
-            ]
+            "movimientos": []
         },
-        "V-19123456": {
-            "cedula": "V-19123456",
-            "nombre": "Jesús Enrique Velásquez",
-            "telefono": "0414-9080706",
+        "V-19640059": {
+            "cedula": "V-19640059",
+            "nombre": "Emilia Sofía Aguilar",
+            "telefono": "0424-6781234",
             "estado": "Activo",
-            "fecha_registro": "2026-10-25T00:00:00",
-            "fecha_inicio_deuda": "2026-10-25T00:00:00",
+            "fecha_registro": "2026-11-09T09:25:00",
+            "fecha_inicio_deuda": "2026-11-15T13:10:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-031",
-                    "fecha": "2026-10-25T15:50:00",
+                    "id_movimiento": "4b5c6d7e8f43",
+                    "fecha": "2026-11-15T13:10:00",
                     "tipo": "cargo",
-                    "monto_bs": 15504.13,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 340.75,
-                    "descripcion": "Factura 209"
+                    "monto_bs": 41062.5,
+                    "tasa_bcv": 912.5,
+                    "monto_usd": 45.0,
+                    "descripcion": "Harina, arroz y aceite"
                 },
                 {
-                    "id_movimiento": "MOV-032",
-                    "fecha": "2026-11-10T09:20:00",
-                    "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Abono Pago Móvil"
+                    "id_movimiento": "4b5c6d7e8f44",
+                    "fecha": "2026-11-24T17:00:00",
+                    "tipo": "cargo",
+                    "monto_bs": 23064.09,
+                    "tasa_bcv": 922.56,
+                    "monto_usd": 25.0,
+                    "descripcion": "Proteína y vegetales"
                 }
             ]
         },
-        "V-10876123": {
-            "cedula": "V-10876123",
-            "nombre": "Carmen Elena Rodríguez",
-            "telefono": "0426-5432198",
-            "estado": "Solvente",
-            "fecha_registro": "2026-09-15T00:00:00",
-            "fecha_inicio_deuda": null,
+        "V-19683812": {
+            "cedula": "V-19683812",
+            "nombre": "Matías Eduardo Reyes",
+            "telefono": "0412-3456789",
+            "estado": "En Mora",
+            "fecha_registro": "2026-11-12T10:50:00",
+            "fecha_inicio_deuda": "2026-11-19T11:45:00",
             "movimientos": [
                 {
-                    "id_movimiento": "MOV-033",
-                    "fecha": "2026-09-15T11:10:00",
+                    "id_movimiento": "5c6d7e8f9a45",
+                    "fecha": "2026-11-19T11:45:00",
                     "tipo": "cargo",
-                    "monto_bs": 2730.0,
-                    "tasa_bcv": 45.5,
+                    "monto_bs": 55020.0,
+                    "tasa_bcv": 917.0,
                     "monto_usd": 60.0,
-                    "descripcion": "Compra menor"
+                    "descripcion": "Compra semanal de despensa"
                 },
                 {
-                    "id_movimiento": "MOV-034",
-                    "fecha": "2026-09-29T14:00:00",
+                    "id_movimiento": "5c6d7e8f9a46",
+                    "fecha": "2026-11-26T14:30:00",
+                    "tipo": "cargo",
+                    "monto_bs": 32352.37,
+                    "tasa_bcv": 924.35,
+                    "monto_usd": 35.0,
+                    "descripcion": "Insumos del hogar"
+                },
+                {
+                    "id_movimiento": "5c6d7e8f9a47",
+                    "fecha": "2026-11-30T09:20:00",
                     "tipo": "abono",
-                    "monto_bs": 1365.0,
-                    "tasa_bcv": 45.5,
+                    "monto_bs": 13928.25,
+                    "tasa_bcv": 928.55,
+                    "monto_usd": 15.0,
+                    "descripcion": "Pago Móvil"
+                }
+            ]
+        },
+        "V-19727648": {
+            "cedula": "V-19727648",
+            "nombre": "María José Cordero",
+            "telefono": "0416-7894561",
+            "estado": "Activo",
+            "fecha_registro": "2026-11-17T15:20:00",
+            "fecha_inicio_deuda": "2026-11-22T12:00:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "6d7e8f9a0b48",
+                    "fecha": "2026-11-22T12:00:00",
+                    "tipo": "cargo",
+                    "monto_bs": 18400.0,
+                    "tasa_bcv": 920.0,
+                    "monto_usd": 20.0,
+                    "descripcion": "Compra víveres al fiado"
+                }
+            ]
+        },
+        "V-19771490": {
+            "cedula": "V-19771490",
+            "nombre": "Fernando José Acosta",
+            "telefono": "0426-8904321",
+            "estado": "Activo",
+            "fecha_registro": "2026-11-21T08:40:00",
+            "fecha_inicio_deuda": "2026-11-27T16:45:00",
+            "movimientos": [
+                {
+                    "id_movimiento": "7e8f9a0b1c49",
+                    "fecha": "2026-11-27T16:45:00",
+                    "tipo": "cargo",
+                    "monto_bs": 46317.96,
+                    "tasa_bcv": 926.36,
+                    "monto_usd": 50.0,
+                    "descripcion": "Harina, arroz y aceite"
+                },
+                {
+                    "id_movimiento": "7e8f9a0b1c50",
+                    "fecha": "2026-11-30T17:10:00",
+                    "tipo": "cargo",
+                    "monto_bs": 27856.35,
+                    "tasa_bcv": 928.55,
                     "monto_usd": 30.0,
-                    "descripcion": "Primera mitad"
-                },
-                {
-                    "id_movimiento": "MOV-035",
-                    "fecha": "2026-10-14T16:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 1365.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 30.0,
-                    "descripcion": "Segunda mitad - Solvente"
+                    "descripcion": "Proteína y vegetales"
                 }
             ]
         },
-        "V-25432187": {
-            "cedula": "V-25432187",
-            "nombre": "Alejandro José Figueroa",
-            "telefono": "0424-6172839",
+    
+        "V-30701760": {
+            "cedula": "V-30701760",
+            "nombre": "Ana Ruiz",
+            "telefono": "0414-7851963",
             "estado": "Activo",
-            "fecha_registro": "2026-09-28T00:00:00",
-            "fecha_inicio_deuda": "2026-09-28T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-036",
-                    "fecha": "2026-09-28T10:45:00",
-                    "tipo": "cargo",
-                    "monto_bs": 18882.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 415.0,
-                    "descripcion": "Mercancía variada"
-                },
-                {
-                    "id_movimiento": "MOV-037",
-                    "fecha": "2026-10-12T12:20:00",
-                    "tipo": "abono",
-                    "monto_bs": 6825.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 150.0,
-                    "descripcion": "Abono 1"
-                },
-                {
-                    "id_movimiento": "MOV-038",
-                    "fecha": "2026-11-05T15:05:00",
-                    "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Abono 2"
-                }
-            ]
-        },
-        "V-28123987": {
-            "cedula": "V-28123987",
-            "nombre": "Paola Andreína Guzmán",
-            "telefono": "0412-1928374",
-            "estado": "Activo",
-            "fecha_registro": "2026-11-18T00:00:00",
-            "fecha_inicio_deuda": "2026-11-18T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-039",
-                    "fecha": "2026-11-18T17:30:00",
-                    "tipo": "cargo",
-                    "monto_bs": 5005.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 110.0,
-                    "descripcion": "Crédito reciente"
-                }
-            ]
-        },
-        "V-13765432": {
-            "cedula": "V-13765432",
-            "nombre": "Rafael Ángel Quintero",
-            "telefono": "0414-4561237",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-02T00:00:00",
-            "fecha_inicio_deuda": "2026-10-02T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-040",
-                    "fecha": "2026-10-02T09:15:00",
-                    "tipo": "cargo",
-                    "monto_bs": 13217.75,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 290.5,
-                    "descripcion": "Compra a crédito"
-                },
-                {
-                    "id_movimiento": "MOV-041",
-                    "fecha": "2026-10-17T14:40:00",
-                    "tipo": "abono",
-                    "monto_bs": 4117.75,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 90.5,
-                    "descripcion": "Abono transferencia"
-                },
-                {
-                    "id_movimiento": "MOV-042",
-                    "fecha": "2026-11-08T11:25:00",
-                    "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Segundo abono"
-                }
-            ]
-        },
-        "V-17654321": {
-            "cedula": "V-17654321",
-            "nombre": "Norelys Coromoto Díaz",
-            "telefono": "0416-8765432",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-19T00:00:00",
-            "fecha_inicio_deuda": "2026-10-19T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-043",
-                    "fecha": "2026-10-19T13:50:00",
-                    "tipo": "cargo",
-                    "monto_bs": 8417.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 185.0,
-                    "descripcion": "Factura pendiente"
-                },
-                {
-                    "id_movimiento": "MOV-044",
-                    "fecha": "2026-11-03T16:10:00",
-                    "tipo": "abono",
-                    "monto_bs": 3867.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 85.0,
-                    "descripcion": "Abono parcial"
-                }
-            ]
-        },
-        "V-21345678": {
-            "cedula": "V-21345678",
-            "nombre": "Francisco Javier Mata",
-            "telefono": "0424-3216549",
-            "estado": "Activo",
-            "fecha_registro": "2026-08-25T00:00:00",
-            "fecha_inicio_deuda": "2026-08-25T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-045",
-                    "fecha": "2026-08-25T10:00:00",
-                    "tipo": "cargo",
-                    "monto_bs": 34125.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 750.0,
-                    "descripcion": "Crédito corporativo"
-                },
-                {
-                    "id_movimiento": "MOV-046",
-                    "fecha": "2026-09-10T11:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 11375.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 250.0,
-                    "descripcion": "Cuota 1"
-                },
-                {
-                    "id_movimiento": "MOV-047",
-                    "fecha": "2026-10-01T11:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 11375.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 250.0,
-                    "descripcion": "Cuota 2"
-                },
-                {
-                    "id_movimiento": "MOV-048",
-                    "fecha": "2026-11-01T12:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 4550.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 100.0,
-                    "descripcion": "Abono parcial cuota 3"
-                }
-            ]
-        },
-        "V-26112233": {
-            "cedula": "V-26112233",
-            "nombre": "Verónica Isabel León",
-            "telefono": "0412-7654321",
-            "estado": "Solvente",
-            "fecha_registro": "2026-10-11T00:00:00",
-            "fecha_inicio_deuda": null,
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-049",
-                    "fecha": "2026-10-11T15:20:00",
-                    "tipo": "cargo",
-                    "monto_bs": 4186.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 92.0,
-                    "descripcion": "Consumo a crédito"
-                },
-                {
-                    "id_movimiento": "MOV-050",
-                    "fecha": "2026-10-22T17:45:00",
-                    "tipo": "abono",
-                    "monto_bs": 4186.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 92.0,
-                    "descripcion": "Cancelación total"
-                }
-            ]
-        },
-        "E-82456789": {
-            "cedula": "E-82456789",
-            "nombre": "Antonio José Da Silva",
-            "telefono": "0414-2109876",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-05T00:00:00",
-            "fecha_inicio_deuda": "2026-10-05T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-051",
-                    "fecha": "2026-10-05T09:45:00",
-                    "tipo": "cargo",
-                    "monto_bs": 13650.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 300.0,
-                    "descripcion": "Compra comercial"
-                },
-                {
-                    "id_movimiento": "MOV-052",
-                    "fecha": "2026-10-20T14:15:00",
-                    "tipo": "abono",
-                    "monto_bs": 6825.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 150.0,
-                    "descripcion": "Abono 50%"
-                }
-            ]
-        },
-        "V-19876543": {
-            "cedula": "V-19876543",
-            "nombre": "Andreína Del Carmen Rangel",
-            "telefono": "0424-5566778",
-            "estado": "Solvente",
-            "fecha_registro": "2026-11-01T00:00:00",
-            "fecha_inicio_deuda": null,
+            "fecha_registro": "2026-12-02T00:12:34.840292",
+            "fecha_inicio_deuda": "2026-12-02T00:14:08.515998",
             "movimientos": []
-        },
-        "V-14567890": {
-            "cedula": "V-14567890",
-            "nombre": "Miguel Ángel Zambrano",
-            "telefono": "0416-3322110",
-            "estado": "Activo",
-            "fecha_registro": "2026-09-14T00:00:00",
-            "fecha_inicio_deuda": "2026-09-14T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-053",
-                    "fecha": "2026-09-14T11:15:00",
-                    "tipo": "cargo",
-                    "monto_bs": 20475.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 450.0,
-                    "descripcion": "Pedido al mayor"
-                },
-                {
-                    "id_movimiento": "MOV-054",
-                    "fecha": "2026-10-04T16:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Primer abono"
-                }
-            ]
-        },
-        "V-25987123": {
-            "cedula": "V-25987123",
-            "nombre": "Valeria Cristina Briceño",
-            "telefono": "0412-9988112",
-            "estado": "Solvente",
-            "fecha_registro": "2026-10-12T00:00:00",
-            "fecha_inicio_deuda": null,
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-055",
-                    "fecha": "2026-10-12T10:30:00",
-                    "tipo": "cargo",
-                    "monto_bs": 3640.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 80.0,
-                    "descripcion": "Consumo a crédito"
-                },
-                {
-                    "id_movimiento": "MOV-056",
-                    "fecha": "2026-10-29T13:45:00",
-                    "tipo": "abono",
-                    "monto_bs": 3640.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 80.0,
-                    "descripcion": "Pago completo"
-                }
-            ]
-        },
-        "V-11223344": {
-            "cedula": "V-11223344",
-            "nombre": "Roberto Carlos Alvarado",
-            "telefono": "0426-1234567",
-            "estado": "Activo",
-            "fecha_registro": "2026-08-10T00:00:00",
-            "fecha_inicio_deuda": "2026-08-10T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-057",
-                    "fecha": "2026-08-10T08:50:00",
-                    "tipo": "cargo",
-                    "monto_bs": 45500.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 1000.0,
-                    "descripcion": "Línea de crédito especial"
-                },
-                {
-                    "id_movimiento": "MOV-058",
-                    "fecha": "2026-09-10T10:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 13650.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 300.0,
-                    "descripcion": "Abono 1"
-                },
-                {
-                    "id_movimiento": "MOV-059",
-                    "fecha": "2026-10-10T10:00:00",
-                    "tipo": "abono",
-                    "monto_bs": 13650.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 300.0,
-                    "descripcion": "Abono 2"
-                }
-            ]
-        },
-        "V-23456789": {
-            "cedula": "V-23456789",
-            "nombre": "Stephany Carolina Pineda",
-            "telefono": "0414-7654321",
-            "estado": "Activo",
-            "fecha_registro": "2026-11-15T00:00:00",
-            "fecha_inicio_deuda": "2026-11-15T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-060",
-                    "fecha": "2026-11-15T16:20:00",
-                    "tipo": "cargo",
-                    "monto_bs": 6142.5,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 135.0,
-                    "descripcion": "Compra reciente"
-                }
-            ]
-        },
-        "E-81902345": {
-            "cedula": "E-81902345",
-            "nombre": "Jean Pierre Dubois",
-            "telefono": "0424-8899001",
-            "estado": "Solvente",
-            "fecha_registro": "2026-09-05T00:00:00",
-            "fecha_inicio_deuda": null,
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-061",
-                    "fecha": "2026-09-05T12:10:00",
-                    "tipo": "cargo",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Factura inicial"
-                },
-                {
-                    "id_movimiento": "MOV-062",
-                    "fecha": "2026-09-20T15:30:00",
-                    "tipo": "abono",
-                    "monto_bs": 9100.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 200.0,
-                    "descripcion": "Pago total"
-                }
-            ]
-        },
-        "V-16789012": {
-            "cedula": "V-16789012",
-            "nombre": "Oswaldo Enrique Rivas",
-            "telefono": "0416-4455667",
-            "estado": "Activo",
-            "fecha_registro": "2026-10-07T00:00:00",
-            "fecha_inicio_deuda": "2026-10-07T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-063",
-                    "fecha": "2026-10-07T09:35:00",
-                    "tipo": "cargo",
-                    "monto_bs": 11830.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 260.0,
-                    "descripcion": "Nota de entrega 118"
-                },
-                {
-                    "id_movimiento": "MOV-064",
-                    "fecha": "2026-10-24T11:40:00",
-                    "tipo": "abono",
-                    "monto_bs": 5005.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 110.0,
-                    "descripcion": "Abono parcial"
-                }
-            ]
-        },
-        "V-27890123": {
-            "cedula": "V-27890123",
-            "nombre": "Camila Victoria Urdaneta",
-            "telefono": "0412-6677889",
-            "estado": "Solvente",
-            "fecha_registro": "2026-11-10T00:00:00",
-            "fecha_inicio_deuda": null,
-            "movimientos": []
-        },
-        "V-13456789": {
-            "cedula": "V-13456789",
-            "nombre": "Edgar Alexander Chacón",
-            "telefono": "0414-1122998",
-            "estado": "Activo",
-            "fecha_registro": "2026-09-19T00:00:00",
-            "fecha_inicio_deuda": "2026-09-19T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-065",
-                    "fecha": "2026-09-19T14:55:00",
-                    "tipo": "cargo",
-                    "monto_bs": 17290.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 380.0,
-                    "descripcion": "Pedido comercial"
-                },
-                {
-                    "id_movimiento": "MOV-066",
-                    "fecha": "2026-10-09T10:20:00",
-                    "tipo": "abono",
-                    "monto_bs": 8190.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 180.0,
-                    "descripcion": "Primer abono"
-                }
-            ]
-        },
-           
-                "V-28129563": {
-            "cedula": "V-28129563",
-            "nombre": "Yoneilis Ramirez",
-            "telefono": "0424-8312892",
-            "estado": "Activo",
-            "fecha_registro": "2026-09-19T00:00:00",
-            "fecha_inicio_deuda": "2026-09-19T00:00:00",
-            "movimientos": [
-                {
-                    "id_movimiento": "MOV-065",
-                    "fecha": "2026-09-19T14:55:00",
-                    "tipo": "cargo",
-                    "monto_bs": 17290.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 380.0,
-                    "descripcion": "Pedido comercial"
-                },
-                {
-                    "id_movimiento": "MOV-066",
-                    "fecha": "2026-10-09T10:20:00",
-                    "tipo": "abono",
-                    "monto_bs": 8190.0,
-                    "tasa_bcv": 45.5,
-                    "monto_usd": 180.0,
-                    "descripcion": "Primer abono"
-                }
-            ]
+              
         }
-
     }
 }
