@@ -25,3 +25,6 @@ reports/
 
 # Caché local de tasa BCV (generado automáticamente en ejecución online)
 **/data/tasa_bcv.json
+
+# Respaldo de base de datos (generado automáticamente en ejecución online)
+**/data/base_dato.bak

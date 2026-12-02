@@ -2,7 +2,7 @@
     "configuracion": {
         "nombre_comercio": "FiaoSmart",
         "tasa_bcv": 932.09,
-        "fecha_actualizacion": "2026-12-02T00:28:00",
+        "fecha_actualizacion": "2026-12-02T00:00:00",
         "limite_credito_usd": 100.0,
         "umbral_dias_sin_abono": 15
     },
@@ -11,7 +11,7 @@
             "cedula": "V-18500104",
             "nombre": "Valentina Rojas",
             "telefono": "0414-2310941",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-05-04T09:15:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -20,7 +20,7 @@
             "cedula": "V-18544218",
             "nombre": "José Alejandro Pérez",
             "telefono": "0424-8821304",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-05-08T10:05:00",
             "fecha_inicio_deuda": "2026-05-12T14:20:00",
             "movimientos": [
@@ -48,7 +48,7 @@
             "cedula": "V-18588912",
             "nombre": "Mariana Castellanos",
             "telefono": "0412-5590182",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-05-14T11:30:00",
             "fecha_inicio_deuda": "2026-05-25T09:50:00",
             "movimientos": [
@@ -76,7 +76,7 @@
             "cedula": "V-18632709",
             "nombre": "Luis Miguel Brito",
             "telefono": "0416-7741290",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-05-19T08:45:00",
             "fecha_inicio_deuda": "2026-06-05T11:20:00",
             "movimientos": [
@@ -113,7 +113,7 @@
             "cedula": "V-18676541",
             "nombre": "Daniela Salazar",
             "telefono": "0426-3098412",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-06-02T13:00:00",
             "fecha_inicio_deuda": "2026-06-12T12:40:00",
             "movimientos": [
@@ -141,7 +141,7 @@
             "cedula": "V-18720315",
             "nombre": "Carlos Eduardo Rivas",
             "telefono": "0414-6120934",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-06-09T10:20:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -150,7 +150,7 @@
             "cedula": "V-18764188",
             "nombre": "Andrea Carolina Gil",
             "telefono": "0424-9045123",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-06-18T14:15:00",
             "fecha_inicio_deuda": "2026-06-28T16:10:00",
             "movimientos": [
@@ -178,7 +178,7 @@
             "cedula": "V-18807952",
             "nombre": "Jesús Alberto León",
             "telefono": "0412-3890451",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-06-25T09:05:00",
             "fecha_inicio_deuda": "2026-07-08T13:25:00",
             "movimientos": [
@@ -215,7 +215,7 @@
             "cedula": "V-18851763",
             "nombre": "Camila Andrea Torres",
             "telefono": "0416-4412098",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-07-03T11:10:00",
             "fecha_inicio_deuda": "2026-07-15T10:30:00",
             "movimientos": [
@@ -243,7 +243,7 @@
             "cedula": "V-18895529",
             "nombre": "Diego Armando Silva",
             "telefono": "0426-7182930",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-07-11T15:40:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -252,7 +252,7 @@
             "cedula": "V-18939374",
             "nombre": "Sofía Isabel Mendoza",
             "telefono": "0414-9012387",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-07-20T09:20:00",
             "fecha_inicio_deuda": "2026-07-29T14:05:00",
             "movimientos": [
@@ -280,7 +280,7 @@
             "cedula": "V-18983190",
             "nombre": "Andrés Felipe Vera",
             "telefono": "0424-2109876",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-07-27T12:50:00",
             "fecha_inicio_deuda": "2026-08-06T09:40:00",
             "movimientos": [
@@ -308,7 +308,7 @@
             "cedula": "V-19026945",
             "nombre": "Gabriela Alejandra Díaz",
             "telefono": "0412-8453219",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-08-04T10:10:00",
             "fecha_inicio_deuda": "2026-08-14T15:20:00",
             "movimientos": [
@@ -336,7 +336,7 @@
             "cedula": "V-19070782",
             "nombre": "Miguel Ángel Morales",
             "telefono": "0416-5908123",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-08-11T08:30:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -345,7 +345,7 @@
             "cedula": "V-19114567",
             "nombre": "Isabella Sofía Herrera",
             "telefono": "0426-6349012",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-08-19T13:45:00",
             "fecha_inicio_deuda": "2026-08-28T10:55:00",
             "movimientos": [
@@ -373,7 +373,7 @@
             "cedula": "V-19158311",
             "nombre": "Sebastián José Castro",
             "telefono": "0414-3198745",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-08-26T16:10:00",
             "fecha_inicio_deuda": "2026-09-05T09:15:00",
             "movimientos": [
@@ -410,7 +410,7 @@
             "cedula": "V-19202196",
             "nombre": "Lucía Fernanda Gómez",
             "telefono": "0424-7650918",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-09-03T11:25:00",
             "fecha_inicio_deuda": "2026-09-14T15:50:00",
             "movimientos": [
@@ -438,7 +438,7 @@
             "cedula": "V-19245940",
             "nombre": "Samuel David Núñez",
             "telefono": "0412-9087321",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-09-11T09:50:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -447,7 +447,7 @@
             "cedula": "V-19289755",
             "nombre": "Paula Andrea Ramírez",
             "telefono": "0416-1298456",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-09-19T14:35:00",
             "fecha_inicio_deuda": "2026-09-27T11:10:00",
             "movimientos": [
@@ -475,7 +475,7 @@
             "cedula": "V-19333519",
             "nombre": "David Alejandro Ortiz",
             "telefono": "0426-5432198",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-09-26T10:05:00",
             "fecha_inicio_deuda": "2026-10-05T13:45:00",
             "movimientos": [
@@ -512,7 +512,7 @@
             "cedula": "V-19377383",
             "nombre": "Natalia Valentina Paredes",
             "telefono": "0414-6789021",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-10-03T12:15:00",
             "fecha_inicio_deuda": "2026-10-12T10:25:00",
             "movimientos": [
@@ -540,7 +540,7 @@
             "cedula": "V-19421127",
             "nombre": "Jorge Luis Delgado",
             "telefono": "0424-4321098",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-10-09T09:30:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -549,7 +549,7 @@
             "cedula": "V-19464964",
             "nombre": "Antonella María Suárez",
             "telefono": "0412-7890134",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-10-16T15:10:00",
             "fecha_inicio_deuda": "2026-10-25T11:35:00",
             "movimientos": [
@@ -577,7 +577,7 @@
             "cedula": "V-19508719",
             "nombre": "Alejandro José Méndez",
             "telefono": "0416-8901245",
-            "estado": "En Mora",
+            "estado": "En Alerta",
             "fecha_registro": "2026-10-22T08:50:00",
             "fecha_inicio_deuda": "2026-10-30T14:00:00",
             "movimientos": [
@@ -633,7 +633,7 @@
             "cedula": "V-19596273",
             "nombre": "Juan Pablo Castillo",
             "telefono": "0414-5678901",
-            "estado": "Al Día",
+            "estado": "Solvente",
             "fecha_registro": "2026-11-03T14:05:00",
             "fecha_inicio_deuda": null,
             "movimientos": []
@@ -642,7 +642,7 @@
             "cedula": "V-19640059",
             "nombre": "Emilia Sofía Aguilar",
             "telefono": "0424-6781234",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-11-09T09:25:00",
             "fecha_inicio_deuda": "2026-11-15T13:10:00",
             "movimientos": [
@@ -670,7 +670,7 @@
             "cedula": "V-19683812",
             "nombre": "Matías Eduardo Reyes",
             "telefono": "0412-3456789",
-            "estado": "En Mora",
+            "estado": "Activo",
             "fecha_registro": "2026-11-12T10:50:00",
             "fecha_inicio_deuda": "2026-11-19T11:45:00",
             "movimientos": [
@@ -750,16 +750,24 @@
                 }
             ]
         },
-    
         "V-30701760": {
             "cedula": "V-30701760",
             "nombre": "Ana Ruiz",
             "telefono": "0414-7851963",
-            "estado": "Activo",
+            "estado": "En Alerta",
             "fecha_registro": "2026-12-02T00:12:34.840292",
-            "fecha_inicio_deuda": "2026-12-02T00:14:08.515998",
-            "movimientos": []
-              
+            "fecha_inicio_deuda": "2026-12-02T00:59:08.569312",
+            "movimientos": [
+                {
+                    "id_movimiento": "4e8877315d42",
+                    "fecha": "2026-12-02T00:59:08.569312",
+                    "tipo": "cargo",
+                    "monto_bs": 93209.0,
+                    "tasa_bcv": 932.09,
+                    "monto_usd": 100.0,
+                    "descripcion": ""
+                }
+            ]
         }
     }
 }
